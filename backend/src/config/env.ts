@@ -9,6 +9,8 @@ const schema = z.object({
     .string()
     .default("http://localhost:3000")
     .transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)),
+  JWT_SECRET: z.string().min(16, "Must be at least 16 characters"),
+  JWT_EXPIRES_IN: z.string().default("7d"),
 });
 
 const result = schema.safeParse(process.env);
