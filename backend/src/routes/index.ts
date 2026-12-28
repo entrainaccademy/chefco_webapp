@@ -8,6 +8,7 @@ import { ordersRouter } from "./orders.js";
 import { productsRouter } from "./products.js";
 import { settingsRouter } from "./settings.js";
 import { uploadsRouter } from "./uploads.js";
+import { userRouter } from "./user/index.js";
 
 export const apiRouter = Router();
 
@@ -20,3 +21,4 @@ apiRouter.use("/customers", customersRouter);
 apiRouter.use("/settings", settingsRouter);
 apiRouter.use("/dashboard", dashboardRouter);
 apiRouter.use("/uploads", uploadsRouter);
+apiRouter.use("/user", userRouter);

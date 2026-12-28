@@ -23,6 +23,7 @@ export interface OrderItem {
 export interface OrderDocument {
   _id: string;
   orderNumber: string;
+  customerId?: Types.ObjectId;
   customer: {
     name: string;
     phone: string;
@@ -49,6 +50,7 @@ const orderItemSchema = new Schema<OrderItem>(
 const orderSchema = new Schema<OrderDocument>(
   {
     orderNumber: { type: String, required: true, unique: true },
+    customerId: { type: Schema.Types.ObjectId, ref: "Customer" },
     customer: {
       name: { type: String, required: true, trim: true },
       phone: { type: String, required: true, trim: true },
