@@ -77,6 +77,8 @@ export interface Product {
   slug: string;
   description?: string;
   price: number;
+  packSize?: number;
+  packUnit?: "g" | "kg" | "ml" | "L" | "pcs";
   images: string[];
   category: Category | string;
   stock: number;

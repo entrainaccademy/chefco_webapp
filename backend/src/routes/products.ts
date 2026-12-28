@@ -15,6 +15,8 @@ const productInput = z.object({
   name: z.string().trim().min(1),
   description: z.string().trim().optional(),
   price: z.number().min(0),
+  packSize: z.number().positive().default(1),
+  packUnit: z.enum(["g", "kg", "ml", "L", "pcs"]).default("pcs"),
   images: z.array(z.string().trim()).default([]),
   category: z.string().min(1),
   stock: z.number().int().min(0).default(0),

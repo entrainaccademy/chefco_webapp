@@ -7,6 +7,8 @@ export interface ProductDocument {
   sku?: string;
   description?: string;
   price: number;
+  packSize: number;
+  packUnit: "g" | "kg" | "ml" | "L" | "pcs";
   images: string[];
   category: Types.ObjectId;
   stock: number;
@@ -22,6 +24,8 @@ const productSchema = new Schema<ProductDocument>(
     sku: { type: String, unique: true, sparse: true, immutable: true },
     description: { type: String, trim: true },
     price: { type: Number, required: true, min: 0 },
+    packSize: { type: Number, required: true, min: 0.001, default: 1 },
+    packUnit: { type: String, required: true, enum: ["g", "kg", "ml", "L", "pcs"], default: "pcs" },
     images: { type: [String], default: [] },
     category: { type: Schema.Types.ObjectId, ref: "Category", required: true },
     stock: { type: Number, required: true, min: 0, default: 0 },

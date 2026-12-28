@@ -95,6 +95,7 @@ export function ProductsTable({ products }: { products: Product[] }) {
                 )}
                 <div className="min-w-0">
                   <div>{product.name}</div>
+                  <div className="mt-0.5 text-xs font-medium text-[#657d79]">{product.packSize ?? 1} {product.packUnit ?? "pcs"} per pack</div>
                   <div className="mt-0.5 font-mono text-[11px] font-normal text-gray-500" title="Product SKU">
                     {product.sku}
                   </div>

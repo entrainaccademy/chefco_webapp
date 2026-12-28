@@ -18,6 +18,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
   const [name, setName] = useState(product?.name ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [price, setPrice] = useState(product ? String(product.price) : "");
+  const [packSize, setPackSize] = useState(String(product?.packSize ?? 1));
+  const [packUnit, setPackUnit] = useState<Product["packUnit"]>(product?.packUnit ?? "pcs");
   const [stock, setStock] = useState(product ? String(product.stock) : "0");
   const [categoryId, setCategoryId] = useState(existingCategoryId ?? categories[0]?._id ?? "");
   const [images, setImages] = useState<string[]>(product?.images ?? []);
@@ -40,6 +42,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         name,
         description,
         price: Number(price),
+        packSize: Number(packSize),
+        packUnit,
         stock: Number(stock),
         category: categoryId,
         images,
@@ -60,13 +64,10 @@ export function ProductForm({ categories, product }: ProductFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="admin-form space-y-5">
-      {product && (
-        <div className="rounded-xl border border-[#d8e8e5] bg-[#f4faf8] px-4 py-3">
-          <p className="text-xs font-medium text-gray-500">SKU</p>
-          <p className="mt-1 font-mono text-xs text-gray-700">{product.sku}</p>
-        </div>
-      )}
+    <form onSubmit={handleSubmit} className="max-w-6xl space-y-5">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
+      <section className="admin-card space-y-5 p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-[#183735]">Product information</h2>
       <div>
         <label htmlFor="name" className="admin-label">
           Name
@@ -96,7 +97,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="price" className="admin-label">
-            Price
+            Price per pack (₹)
           </label>
           <input
             id="price"
@@ -111,7 +112,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         </div>
         <div>
           <label htmlFor="stock" className="admin-label">
-            Stock
+            Stock (packs)
           </label>
           <input
             id="stock"
@@ -125,6 +126,28 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         </div>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="pack-size" className="admin-label">Pack size</label>
+          <input id="pack-size" type="number" min="0.001" step="any" required value={packSize} onChange={(e) => setPackSize(e.target.value)} className="admin-field" />
+        </div>
+        <div>
+          <label htmlFor="pack-unit" className="admin-label">Unit</label>
+          <select id="pack-unit" value={packUnit} onChange={(e) => setPackUnit(e.target.value as Product["packUnit"])} className="admin-field">
+            <option value="pcs">Pieces</option>
+            <option value="g">Grams (g)</option>
+            <option value="kg">Kilograms (kg)</option>
+            <option value="ml">Millilitres (ml)</option>
+            <option value="L">Litres (L)</option>
+          </select>
+        </div>
+      </div>
+      <p className="-mt-3 text-xs text-[#657d79]">Example: 500 g per pack. Stock is the number of packs available.</p>
+      </section>
+
+      <div className="space-y-5">
+      <section className="admin-card space-y-5 p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-[#183735]">Organization</h2>
       <div>
         <label htmlFor="category" className="admin-label">
           Category
@@ -144,23 +167,26 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           ))}
         </select>
       </div>
+      {product && <div className="rounded-xl bg-[#f4faf8] px-4 py-3"><p className="text-xs font-semibold uppercase tracking-wide text-[#657d79]">SKU</p><p className="mt-1 font-mono text-sm font-semibold text-[#183735]">{product.sku}</p></div>}
+      <label className="flex items-center gap-2 text-sm font-medium text-[#183735]">
+        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
+        Active product
+      </label>
+      </section>
 
-      <div>
-        <span className="admin-label">Images</span>
-        <p className="mt-1 text-xs text-gray-500">Add a product photo here, then save changes to show it in the product list.</p>
-        <div className="mt-1">
+      <section className="admin-card p-5 sm:p-6">
+        <h2 className="text-lg font-bold text-[#183735]">Product images</h2>
+        <p className="mt-1 text-xs text-[#657d79]">Add photos to show in the catalog.</p>
+        <div className="mt-4">
           <ImageUploader images={images} onChange={setImages} multiple />
         </div>
+      </section>
       </div>
-
-      <label className="flex items-center gap-2 text-sm text-gray-700">
-        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} />
-        Active
-      </label>
+      </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3 border-t border-[#d8e8e5] pt-5">
         <button
           type="submit"
           disabled={saving}

@@ -127,7 +127,7 @@ export function OrderForm({ products }: OrderFormProps) {
               >
                 {products.map((product) => (
                   <option key={product._id} value={product._id}>
-                    {product.name} - ₹{product.price.toFixed(2)}
+                    {product.name} ({product.packSize ?? 1} {product.packUnit ?? "pcs"}) - ₹{product.price.toFixed(2)}
                   </option>
                 ))}
               </select>
