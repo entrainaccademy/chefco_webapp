@@ -39,9 +39,9 @@ export function CategoryForm({ category }: CategoryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg space-y-4">
+    <form onSubmit={handleSubmit} className="admin-form space-y-5">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="name" className="admin-label">
           Name
         </label>
         <input
@@ -49,12 +49,12 @@ export function CategoryForm({ category }: CategoryFormProps) {
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700">Image</span>
+        <span className="admin-label">Image</span>
         <div className="mt-1">
           <ImageUploader images={images} onChange={setImages} />
         </div>
@@ -71,14 +71,14 @@ export function CategoryForm({ category }: CategoryFormProps) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60"
+          className="admin-btn-primary disabled:opacity-60"
         >
           {saving ? "Saving..." : category ? "Save changes" : "Create category"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/categories")}
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="admin-btn-secondary"
         >
           Cancel
         </button>

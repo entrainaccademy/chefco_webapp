@@ -42,7 +42,7 @@ export function ImageUploader({ images, onChange, multiple = false }: ImageUploa
     <div>
       <div className="flex flex-wrap gap-3">
         {images.map((src, index) => (
-          <div key={src} className="relative h-20 w-20 overflow-hidden rounded-md border border-gray-200">
+          <div key={src} className="relative h-20 w-20 overflow-hidden rounded-xl border border-[#d8e8e5]">
             <Image src={resolveAssetUrl(src)} alt="" fill className="object-cover" unoptimized />
             <button
               type="button"
@@ -58,7 +58,7 @@ export function ImageUploader({ images, onChange, multiple = false }: ImageUploa
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="flex h-20 w-20 items-center justify-center rounded-md border border-dashed border-gray-300 text-xs text-gray-500 hover:border-gray-400 disabled:opacity-60"
+            className="flex h-20 w-20 items-center justify-center rounded-xl border border-dashed border-[#a6d0c8] bg-[#f4faf8] text-xs font-semibold text-[#0f766e] hover:border-[#0f766e] disabled:opacity-60"
           >
             {uploading ? "Uploading..." : "+ Add"}
           </button>

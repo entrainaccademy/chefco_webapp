@@ -37,9 +37,9 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg space-y-4">
+    <form onSubmit={handleSubmit} className="admin-form space-y-5">
       <div>
-        <label htmlFor="storeName" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="storeName" className="admin-label">
           Store name
         </label>
         <input
@@ -47,36 +47,36 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           required
           value={storeName}
           onChange={(e) => setStoreName(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="phone" className="admin-label">
           Store phone (optional)
         </label>
         <input
           id="phone"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <label htmlFor="address" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="address" className="admin-label">
           Store address (optional)
         </label>
         <input
           id="address"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <label htmlFor="deliveryCharge" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="deliveryCharge" className="admin-label">
           Delivery charge
         </label>
         <input
@@ -87,7 +87,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           required
           value={deliveryCharge}
           onChange={(e) => setDeliveryCharge(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
@@ -97,7 +97,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       <button
         type="submit"
         disabled={saving}
-        className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60"
+        className="admin-btn-primary disabled:opacity-60"
       >
         {saving ? "Saving..." : "Save settings"}
       </button>

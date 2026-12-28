@@ -5,6 +5,7 @@ import { HttpError } from "../middleware/errors.js";
 import { Category } from "../models/Category.js";
 import { Product } from "../models/Product.js";
 import { slugify, uniqueSlug } from "../utils/slugify.js";
+import { ensureProductSkus, nextProductSku } from "../utils/productSku.js";
 
 export const productsRouter = Router();
 
@@ -27,6 +28,7 @@ async function assertCategoryExists(categoryId: string) {
 
 productsRouter.get("/", async (req, res, next) => {
   try {
+    await ensureProductSkus();
     const filter: Record<string, unknown> = {};
     if (typeof req.query.category === "string") {
       filter.category = req.query.category;
@@ -40,6 +42,7 @@ productsRouter.get("/", async (req, res, next) => {
 
 productsRouter.get("/:id", async (req, res, next) => {
   try {
+    await ensureProductSkus();
     const product = await Product.findById(req.params.id).populate("category");
     if (!product) throw new HttpError(404, "Product not found");
     res.json({ product });
@@ -56,7 +59,8 @@ productsRouter.post("/", async (req, res, next) => {
     const slug = await uniqueSlug(data.name, (candidate) =>
       Product.exists({ slug: candidate }).then(Boolean),
     );
-    const product = await Product.create({ ...data, slug });
+    const sku = await nextProductSku();
+    const product = await Product.create({ ...data, slug, sku });
     res.status(201).json({ product });
   } catch (error) {
     next(error);

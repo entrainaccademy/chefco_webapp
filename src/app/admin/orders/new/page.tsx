@@ -12,8 +12,8 @@ export default async function NewOrderPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-900">New order</h1>
-      <div className="mt-4">
+      <div className="admin-page-header"><div><h1 className="admin-page-title">New order</h1></div></div>
+      <div className="mt-6">
         <OrderForm products={activeProducts} />
       </div>
     </div>

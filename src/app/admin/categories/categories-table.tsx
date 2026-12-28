@@ -5,11 +5,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api";
 import type { Category } from "@/lib/types";
+import { TablePagination, useTablePagination } from "../table-pagination";
 
 export function CategoriesTable({ categories }: { categories: Category[] }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const search = query.trim().toLowerCase();
+  const filteredCategories = categories.filter((category) =>
+    (!search || `${category.name} ${category.slug}`.toLowerCase().includes(search)) &&
+    (statusFilter === "all" || category.isActive === (statusFilter === "active")),
+  );
+  const pagination = useTablePagination(filteredCategories, `${search}|${statusFilter}`);
 
   async function handleDelete(id: string) {
     if (!confirm("Delete this category?")) return;
@@ -26,14 +35,20 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
   }
 
   if (categories.length === 0) {
-    return <p className="mt-4 text-sm text-gray-500">No categories yet.</p>;
+    return <p className="admin-empty">No categories yet. Create a category to organize your products.</p>;
   }
 
   return (
-    <div className="mt-4">
+    <div>
+      <div className="admin-list-toolbar">
+        <div className="admin-search"><label htmlFor="category-search" className="admin-label">Search categories</label><input id="category-search" className="admin-field" type="search" placeholder="Name or slug" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+        <div className="admin-filter"><label htmlFor="category-status-filter" className="admin-label">Status</label><select id="category-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+      </div>
+      <p className="admin-list-count">Showing {filteredCategories.length} of {categories.length} categories</p>
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
-      <table className="w-full overflow-hidden rounded-lg border border-gray-200 bg-white text-sm">
-        <thead className="bg-gray-50 text-left text-xs uppercase text-gray-500">
+      {filteredCategories.length === 0 ? <p className="admin-empty">No categories match your search or filters.</p> : <div className="admin-table-wrap">
+      <table className="admin-table">
+        <thead>
           <tr>
             <th className="px-4 py-3">Name</th>
             <th className="px-4 py-3">Slug</th>
@@ -41,8 +56,8 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
             <th className="px-4 py-3" />
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
-          {categories.map((category) => (
+        <tbody>
+          {pagination.visibleItems.map((category) => (
             <tr key={category._id}>
               <td className="px-4 py-3 font-medium text-gray-900">{category.name}</td>
               <td className="px-4 py-3 text-gray-500">{category.slug}</td>
@@ -56,7 +71,7 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
                 </span>
               </td>
               <td className="px-4 py-3 text-right">
-                <Link href={`/admin/categories/${category._id}/edit`} className="text-gray-700 hover:underline">
+                <Link href={`/admin/categories/${category._id}/edit`} className="admin-link">
                   Edit
                 </Link>
                 <button
@@ -71,6 +86,8 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
           ))}
         </tbody>
       </table>
+      </div>}
+      <TablePagination page={pagination.page} totalPages={pagination.totalPages} firstItem={pagination.firstItem} lastItem={pagination.lastItem} totalItems={filteredCategories.length} onPageChange={pagination.setPage} />
     </div>
   );
 }

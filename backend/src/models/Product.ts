@@ -4,6 +4,7 @@ export interface ProductDocument {
   _id: string;
   name: string;
   slug: string;
+  sku?: string;
   description?: string;
   price: number;
   images: string[];
@@ -18,6 +19,7 @@ const productSchema = new Schema<ProductDocument>(
   {
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    sku: { type: String, unique: true, sparse: true, immutable: true },
     description: { type: String, trim: true },
     price: { type: Number, required: true, min: 0 },
     images: { type: [String], default: [] },

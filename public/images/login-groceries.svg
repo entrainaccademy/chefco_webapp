@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+<title id="title">Groceries ready for the day</title><desc id="desc">A paper grocery bag filled with fresh food, beside fruit and kitchen staples.</desc>
+<defs><linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d996"/><stop offset="1" stop-color="#d9a65b"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<path d="M98 126c53-72 180-85 257-47 74 36 122-10 194 36 74 47 105 149 75 243-27 86-10 128-106 170-65 29-131-1-207 18-93 24-197-11-239-94C26 362 39 206 98 126Z" fill="#5a9b90"/>
+<path d="M157 171c62-73 135-70 205-43 69 27 139-9 189 56 42 56 37 129 9 175-30 49-8 93-80 122-57 22-122-2-176 13-73 21-157-27-174-93-19-76-26-168 27-230Z" fill="#b8dcd4"/>
+<ellipse cx="364" cy="512" rx="206" ry="29" fill="#327269" opacity=".2" filter="url(#shadow)"/>
+<circle cx="552" cy="120" r="18" fill="#dcefe9" opacity=".8"/><circle cx="136" cy="123" r="22" fill="#dcefe9" opacity=".75"/><circle cx="599" cy="419" r="14" fill="#dcefe9" opacity=".7"/>
+<path d="m309 226 15-133c2-22 21-25 24-4l11 145Z" fill="#dfaa67"/><path d="m321 153 29 13m-32 13 34 13m-36 12 36 13" stroke="#fff0cf" stroke-width="9"/>
+<path d="M386 199c-14-50 12-76 39-69 24 7 18 40 3 80Z" fill="#e57248"/><path d="M397 184c12-11 21-18 31-20" fill="none" stroke="#f3b37d" stroke-width="8"/>
+<path d="M257 226c-43-31-35-58-18-70 21-14 42 14 52 65Z" fill="#315e72"/><path d="M257 224c-1-35 6-52 18-56" fill="none" stroke="#95c0c1" stroke-width="7"/>
+<path d="M432 217c2-47 22-68 45-61 30 9 21 43-9 73Z" fill="#7eaa57"/><path d="M449 211c15-27 28-34 36-35" fill="none" stroke="#b9d174" stroke-width="8"/>
+<path d="M273 229h222l-20 248H293Z" fill="url(#bag)"/><path d="M273 229h222l-19 39H290Z" fill="#f9e3ac"/><path d="m292 270 183-2" stroke="#c98f47" stroke-width="4" opacity=".55"/><path d="M338 230c3-38 15-55 46-55s46 17 49 55" fill="none" stroke="#bc874b" stroke-width="10" stroke-linecap="round"/><path d="M338 232c3-38 15-55 46-55s46 17 49 55" fill="none" stroke="#f3cf84" stroke-width="6" stroke-linecap="round"/>
+<rect x="344" y="326" width="82" height="84" rx="7" fill="#f5e7c4" opacity=".74"/><path d="M370 369c0-18 12-29 20-29 7 0 20 11 20 29 0 17-12 27-20 27-8 0-20-10-20-27Z" fill="#669a75"/><path d="M387 344c-7-12-3-18 7-22" fill="none" stroke="#427952" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="242" cy="463" rx="58" ry="47" fill="#6b9958"/><path d="M186 461c25-9 77-10 111 0m-53-44c-17 28-16 69-2 91m0-91c16 31 16 67 1 91" fill="none" stroke="#a4c777" stroke-width="5"/><path d="M239 417c0-17 7-20 19-23" fill="none" stroke="#3b7048" stroke-width="6"/>
+<circle cx="508" cy="462" r="37" fill="#e96d48"/><path d="M502 425c-3-11 0-17 9-21" fill="none" stroke="#486e44" stroke-width="5"/><path d="M501 430c-10-13-23-12-27-4" fill="#5d994d"/>
+<path d="M178 484c-13-17-9-40 6-52 16 10 17 35 3 53Z" fill="#f2ba4b"/><path d="M183 483c12 17 35 22 52 10-8-18-28-26-52-10Z" fill="#e8aa34"/>
+<rect x="533" y="347" width="48" height="104" rx="6" fill="#fff9e8"/><path d="M533 372h48v47h-48Z" fill="#7ab3b9"/><text x="557" y="400" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">MILK</text>
+</svg>

@@ -70,14 +70,14 @@ export function OrderForm({ products }: OrderFormProps) {
   }
 
   if (products.length === 0) {
-    return <p className="text-sm text-gray-500">Add a product before creating an order.</p>;
+    return <p className="admin-empty">Add a product before creating an order.</p>;
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-xl space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="admin-form space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="name" className="admin-label">
             Customer name
           </label>
           <input
@@ -85,11 +85,11 @@ export function OrderForm({ products }: OrderFormProps) {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+            className="admin-field"
           />
         </div>
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="phone" className="admin-label">
             Phone (with country code)
           </label>
           <input
@@ -98,32 +98,32 @@ export function OrderForm({ products }: OrderFormProps) {
             placeholder="+91XXXXXXXXXX"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+            className="admin-field"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="address" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="address" className="admin-label">
           Delivery address (optional)
         </label>
         <input
           id="address"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700">Items</span>
+        <span className="admin-label">Items</span>
         <div className="mt-2 space-y-2">
           {items.map((item, index) => (
-            <div key={index} className="flex items-center gap-2">
+            <div key={index} className="flex flex-wrap items-center gap-2">
               <select
                 value={item.productId}
                 onChange={(e) => updateItem(index, { productId: e.target.value })}
-                className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+                className="admin-field flex-1"
               >
                 {products.map((product) => (
                   <option key={product._id} value={product._id}>
@@ -136,7 +136,7 @@ export function OrderForm({ products }: OrderFormProps) {
                 min={1}
                 value={item.quantity}
                 onChange={(e) => updateItem(index, { quantity: Number(e.target.value) })}
-                className="w-20 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+                className="admin-field w-20"
               />
               <button
                 type="button"
@@ -149,13 +149,13 @@ export function OrderForm({ products }: OrderFormProps) {
             </div>
           ))}
         </div>
-        <button type="button" onClick={addItem} className="mt-2 text-sm text-gray-700 hover:underline">
+        <button type="button" onClick={addItem} className="mt-2 text-sm admin-link">
           + Add item
         </button>
       </div>
 
       <div>
-        <label htmlFor="notes" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="notes" className="admin-label">
           Notes (optional)
         </label>
         <textarea
@@ -163,11 +163,11 @@ export function OrderForm({ products }: OrderFormProps) {
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
-      <p className="text-sm font-medium text-gray-900">Total: ₹{total.toFixed(2)}</p>
+      <p className="rounded-xl bg-[#eef9f5] px-4 py-3 text-sm font-bold text-[#183735]">Total: ₹{total.toFixed(2)}</p>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
@@ -175,14 +175,14 @@ export function OrderForm({ products }: OrderFormProps) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60"
+          className="admin-btn-primary disabled:opacity-60"
         >
           {saving ? "Creating..." : "Create order"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/orders")}
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="admin-btn-secondary"
         >
           Cancel
         </button>

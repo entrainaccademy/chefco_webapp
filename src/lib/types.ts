@@ -10,7 +10,9 @@ export interface Category {
 
 export const ORDER_STATUSES = [
   "pending",
+  "accepted",
   "confirmed",
+  "dispatched",
   "preparing",
   "out_for_delivery",
   "delivered",
@@ -70,6 +72,7 @@ export interface Settings {
 
 export interface Product {
   _id: string;
+  sku?: string;
   name: string;
   slug: string;
   description?: string;

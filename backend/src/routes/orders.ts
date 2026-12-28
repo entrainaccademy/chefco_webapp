@@ -5,6 +5,7 @@ import { HttpError } from "../middleware/errors.js";
 import { ORDER_STATUSES, Order } from "../models/Order.js";
 import { Product } from "../models/Product.js";
 import { generateOrderNumber } from "../utils/orderNumber.js";
+import { canUpdateOrderStatus } from "../utils/orderStatus.js";
 
 export const ordersRouter = Router();
 
@@ -93,8 +94,17 @@ ordersRouter.post("/", async (req, res, next) => {
 ordersRouter.patch("/:id/status", async (req, res, next) => {
   try {
     const { status } = statusInput.parse(req.body);
-    const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true });
-    if (!order) throw new HttpError(404, "Order not found");
+    const current = await Order.findById(req.params.id);
+    if (!current) throw new HttpError(404, "Order not found");
+    if (!canUpdateOrderStatus(current.status, status)) {
+      throw new HttpError(409, `Cannot change order from ${current.status} to ${status}`);
+    }
+    const order = await Order.findOneAndUpdate(
+      { _id: current._id, status: current.status },
+      { status },
+      { new: true },
+    );
+    if (!order) throw new HttpError(409, "Order status changed. Refresh and try again");
     res.json({ order });
   } catch (error) {
     next(error);

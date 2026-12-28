@@ -60,9 +60,15 @@ export function ProductForm({ categories, product }: ProductFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-lg space-y-4">
+    <form onSubmit={handleSubmit} className="admin-form space-y-5">
+      {product && (
+        <div className="rounded-xl border border-[#d8e8e5] bg-[#f4faf8] px-4 py-3">
+          <p className="text-xs font-medium text-gray-500">SKU</p>
+          <p className="mt-1 font-mono text-xs text-gray-700">{product.sku}</p>
+        </div>
+      )}
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="name" className="admin-label">
           Name
         </label>
         <input
@@ -70,12 +76,12 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="description" className="admin-label">
           Description
         </label>
         <textarea
@@ -83,13 +89,13 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="price" className="admin-label">
             Price
           </label>
           <input
@@ -100,11 +106,11 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             required
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+            className="admin-field"
           />
         </div>
         <div>
-          <label htmlFor="stock" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="stock" className="admin-label">
             Stock
           </label>
           <input
@@ -114,13 +120,13 @@ export function ProductForm({ categories, product }: ProductFormProps) {
             required
             value={stock}
             onChange={(e) => setStock(e.target.value)}
-            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+            className="admin-field"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="category" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="category" className="admin-label">
           Category
         </label>
         <select
@@ -128,7 +134,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           required
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
+          className="admin-field"
         >
           {categories.length === 0 && <option value="">No categories yet</option>}
           {categories.map((category) => (
@@ -140,7 +146,8 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700">Images</span>
+        <span className="admin-label">Images</span>
+        <p className="mt-1 text-xs text-gray-500">Add a product photo here, then save changes to show it in the product list.</p>
         <div className="mt-1">
           <ImageUploader images={images} onChange={setImages} multiple />
         </div>
@@ -157,14 +164,14 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-60"
+          className="admin-btn-primary disabled:opacity-60"
         >
           {saving ? "Saving..." : product ? "Save changes" : "Create product"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/products")}
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="admin-btn-secondary"
         >
           Cancel
         </button>

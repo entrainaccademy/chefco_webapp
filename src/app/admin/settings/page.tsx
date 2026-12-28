@@ -11,8 +11,8 @@ export default async function SettingsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-900">Settings</h1>
-      <div className="mt-4">
+      <div className="admin-page-header"><div><h1 className="admin-page-title">Settings</h1></div></div>
+      <div className="mt-6">
         <SettingsForm settings={settings} />
       </div>
     </div>

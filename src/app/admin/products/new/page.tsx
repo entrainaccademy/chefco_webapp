@@ -11,8 +11,8 @@ export default async function NewProductPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-900">New product</h1>
-      <div className="mt-4">
+      <div className="admin-page-header"><div><h1 className="admin-page-title">New product</h1></div></div>
+      <div className="mt-6">
         <ProductForm categories={categories} />
       </div>
     </div>

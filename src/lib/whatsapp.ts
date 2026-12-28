@@ -25,3 +25,8 @@ export function buildWhatsAppLink(order: Order) {
   const message = encodeURIComponent(buildOrderMessage(order));
   return `https://wa.me/${digits}?text=${message}`;
 }
+
+export function buildWhatsAppChatLink(order: Order) {
+  const digits = order.customer.phone.replace(/\D/g, "");
+  return `https://wa.me/${digits}`;
+}

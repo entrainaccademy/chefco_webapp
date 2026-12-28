@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api";
-import { formatOrderStatus } from "@/lib/order-status";
-import { ORDER_STATUSES, type Order } from "@/lib/types";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { formatOrderStatus, ORDER_STATUS_STYLES } from "@/lib/order-status";
+import type { Order } from "@/lib/types";
+import { buildWhatsAppChatLink, buildWhatsAppLink } from "@/lib/whatsapp";
 
 export function OrderStatus({ order }: { order: Order }) {
   const router = useRouter();
@@ -14,6 +14,7 @@ export function OrderStatus({ order }: { order: Order }) {
   const [saving, setSaving] = useState(false);
 
   async function updateStatus(next: Order["status"]) {
+    if (next === "cancelled" && !window.confirm("Cancel this order?")) return;
     setError(null);
     setSaving(true);
     try {
@@ -24,47 +25,55 @@ export function OrderStatus({ order }: { order: Order }) {
       setStatus(next);
       router.refresh();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not update status");
+      setError(err instanceof ApiError ? err.message : "Could not update order status");
     } finally {
       setSaving(false);
     }
   }
 
-  function confirmAndNotify() {
-    window.open(buildWhatsAppLink({ ...order, status: "confirmed" }), "_blank", "noopener,noreferrer");
-    if (status !== "confirmed") updateStatus("confirmed");
-  }
+  const canCancel = status === "pending" || status === "accepted" || status === "confirmed" || status === "preparing";
+  const canDispatch = status === "confirmed" || status === "preparing";
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-3">
-        <label htmlFor="status" className="text-sm font-medium text-gray-700">
-          Status
-        </label>
-        <select
-          id="status"
-          value={status}
-          disabled={saving}
-          onChange={(e) => updateStatus(e.target.value as Order["status"])}
-          className="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none"
-        >
-          {ORDER_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {formatOrderStatus(s)}
-            </option>
-          ))}
-        </select>
+    <section className="admin-card p-6">
+      <h2 className="text-lg font-bold text-[#183735]">Manage order</h2>
+      <p className="mt-1 text-xs text-[#657d79]">Current status</p>
+      <span className={`mt-3 inline-flex rounded-full px-3 py-1 text-sm font-semibold ${ORDER_STATUS_STYLES[status].badge}`}>
+        {formatOrderStatus(status)}
+      </span>
+
+      <div className="mt-6 border-t border-[#d8e8e5] pt-5">
+        {status === "pending" && (
+          <div className="space-y-3">
+            <p className="text-sm text-[#46615c]">Discuss the request with the customer on WhatsApp. Accept it once you agree on the details.</p>
+            <a href={buildWhatsAppChatLink(order)} target="_blank" rel="noopener noreferrer" className="admin-btn-secondary w-full">Chat on WhatsApp</a>
+            <button type="button" disabled={saving} onClick={() => updateStatus("accepted")} className="admin-btn-primary w-full">Accept order</button>
+          </div>
+        )}
+
+        {status === "accepted" && (
+          <div className="space-y-3">
+            <p className="text-sm text-[#46615c]">Send the confirmation in WhatsApp, then mark the order confirmed.</p>
+            <a href={buildWhatsAppLink({ ...order, status: "confirmed" })} target="_blank" rel="noopener noreferrer" className="admin-btn-secondary w-full">Open WhatsApp confirmation</a>
+            <button type="button" disabled={saving} onClick={() => updateStatus("confirmed")} className="admin-btn-primary w-full">Mark confirmed</button>
+          </div>
+        )}
+
+        {canDispatch && (
+          <div className="space-y-3">
+            <p className="text-sm text-[#46615c]">Mark this order dispatched when it leaves your store.</p>
+            <button type="button" disabled={saving} onClick={() => updateStatus("dispatched")} className="admin-btn-primary w-full">Dispatch order</button>
+          </div>
+        )}
+
+        {(status === "dispatched" || status === "out_for_delivery" || status === "delivered") && (
+          <p className="text-sm text-[#46615c]">There are no more status actions for this order.</p>
+        )}
+        {status === "cancelled" && <p className="text-sm text-[#46615c]">This order has been cancelled.</p>}
+
+        {canCancel && <button type="button" disabled={saving} onClick={() => updateStatus("cancelled")} className="mt-4 w-full rounded-xl border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">Cancel order</button>}
+        {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       </div>
-
-      <button
-        type="button"
-        onClick={confirmAndNotify}
-        className="rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
-      >
-        Confirm & notify via WhatsApp
-      </button>
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
-    </div>
+    </section>
   );
 }

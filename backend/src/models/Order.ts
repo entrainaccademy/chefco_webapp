@@ -2,7 +2,9 @@ import { Schema, model, Types } from "mongoose";
 
 export const ORDER_STATUSES = [
   "pending",
+  "accepted",
   "confirmed",
+  "dispatched",
   "preparing",
   "out_for_delivery",
   "delivered",
