@@ -27,6 +27,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number] | "preparing" | "out_f
 export interface OrderItem {
   product: string;
   name: string;
+  image?: string;
   price: number;
   quantity: number;
 }

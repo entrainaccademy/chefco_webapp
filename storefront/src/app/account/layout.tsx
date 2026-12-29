@@ -9,8 +9,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   return (
     <Suspense fallback={<LoadingState />}>
       <RequireAuth>
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-          <div className="grid gap-6 md:grid-cols-[220px_1fr]">
+        <div className="page-container py-8">
+          <div className="grid gap-8 md:grid-cols-[280px_1fr]">
             <AccountNav />
             <div>{children}</div>
           </div>

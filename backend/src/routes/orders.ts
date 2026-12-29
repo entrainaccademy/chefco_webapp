@@ -91,6 +91,7 @@ ordersRouter.post("/", async (req, res, next) => {
       return {
         product: product._id,
         name: product.name,
+        image: product.images[0],
         price: product.price,
         quantity: item.quantity,
       };

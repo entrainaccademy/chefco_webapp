@@ -16,6 +16,7 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export interface OrderItem {
   product: Types.ObjectId;
   name: string;
+  image?: string;
   price: number;
   quantity: number;
 }
@@ -41,6 +42,7 @@ const orderItemSchema = new Schema<OrderItem>(
   {
     product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
     name: { type: String, required: true },
+    image: { type: String },
     price: { type: Number, required: true, min: 0 },
     quantity: { type: Number, required: true, min: 1 },
   },

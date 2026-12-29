@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
+import { NewOrderAlert } from "./new-order-alert";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: "grid" },
@@ -57,6 +58,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
 
   return (
     <div className="admin-app min-h-screen font-sans lg:flex">
+      <NewOrderAlert />
       <aside className="hidden w-[250px] shrink-0 flex-col border-r border-[#d8e8e5] bg-white px-4 py-7 text-[#183735] lg:sticky lg:top-0 lg:flex lg:h-screen">
         <Link href="/admin" className="mb-10 block rounded-xl bg-white p-3">
           <Image src="/chefo.jpeg" alt="Chefco Culinary Solutions" width={190} height={66} className="h-auto w-full" priority />

@@ -18,12 +18,12 @@ export function AccountNav() {
   const { logout } = useAuth();
 
   return (
-    <nav className="card flex flex-col gap-1 p-3">
+    <nav className="card flex flex-col gap-1.5 p-5">
       {LINKS.map((link) => (
         <Link
           key={link.href}
           href={link.href}
-          className={`rounded-xl px-4 py-2.5 text-sm font-semibold ${pathname === link.href ? "bg-[var(--soft-pink)] text-[var(--primary)]" : "text-[var(--text-main)] hover:bg-[var(--section)]"}`}
+          className={`rounded-xl px-5 py-3.5 text-base font-semibold ${pathname === link.href ? "bg-[var(--soft-pink)] text-[var(--primary)]" : "text-[var(--text-main)] hover:bg-[var(--section)]"}`}
         >
           {link.label}
         </Link>
@@ -34,7 +34,7 @@ export function AccountNav() {
           await logout();
           router.push("/");
         }}
-        className="rounded-xl px-4 py-2.5 text-left text-sm font-semibold text-[var(--error)] hover:bg-[#fdeceb]"
+        className="rounded-xl px-5 py-3.5 text-left text-base font-semibold text-[var(--error)] hover:bg-[#fdeceb]"
       >
         Logout
       </button>

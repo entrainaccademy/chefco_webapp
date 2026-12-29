@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth, ApiError } from "@/components/auth-context";
 import { useCart } from "@/components/cart-context";
 import { consumePendingAdd } from "@/components/use-add-to-cart";
+import { PasswordToggle } from "@/components/password-toggle";
 import { apiFetch } from "@/lib/api";
 import type { Product } from "@/lib/types";
 
@@ -20,6 +21,7 @@ function SignupForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -86,8 +88,8 @@ function SignupForm() {
           <div>
             <label htmlFor="password">Password</label>
             <div className="login-input-wrap">
-              <input id="password" type="password" autoComplete="new-password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" />
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              <input id="password" type={showPassword ? "text" : "password"} autoComplete="new-password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="At least 6 characters" />
+              <PasswordToggle visible={showPassword} onToggle={() => setShowPassword((v) => !v)} />
             </div>
           </div>
           {error && <p role="alert" className="login-error">{error}</p>}

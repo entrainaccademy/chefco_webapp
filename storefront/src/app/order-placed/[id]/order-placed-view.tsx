@@ -6,29 +6,24 @@ import Link from "next/link";
 import { apiFetch, resolveAssetUrl } from "@/lib/api";
 import { LoadingState, ErrorState } from "@/components/state";
 import { formatMoney } from "@/lib/money";
-import type { Order, Product } from "@/lib/types";
+import { getOrderItemImage } from "@/lib/product-images";
+import { buildStoreWhatsAppLink } from "@/lib/whatsapp";
+import type { Order } from "@/lib/types";
 
 export function OrderPlacedView({ id }: { id: string }) {
   const [order, setOrder] = useState<Order | null>(null);
-  const [images, setImages] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     apiFetch<{ order: Order }>(`/user/orders/${id}`)
-      .then(async (data) => {
-        setOrder(data.order);
-        const found = await Promise.all(
-          data.order.items.slice(0, 5).map((item) =>
-            apiFetch<{ product: Product }>(`/user/products/${item.product}`).then((p) => p.product.images[0]).catch(() => undefined),
-          ),
-        );
-        setImages(found.filter((src): src is string => Boolean(src)));
-      })
+      .then((data) => setOrder(data.order))
       .catch(() => setError("Could not load your order"));
   }, [id]);
 
   if (error) return <div className="mx-auto max-w-lg px-4 py-14"><ErrorState message={error} /></div>;
   if (!order) return <LoadingState />;
+
+  const images = order.items.map((item) => getOrderItemImage(item)).filter((src): src is string => Boolean(src)).slice(0, 5);
 
   return (
     <div className="mx-auto max-w-lg px-4 py-14 text-center sm:px-6">
@@ -54,19 +49,31 @@ export function OrderPlacedView({ id }: { id: string }) {
 
       <section className="card mt-14 p-6 text-left">
         <h2 className="text-lg font-bold text-[var(--text-main)]">Order summary</h2>
-        <div className="mt-3 space-y-2 text-sm">
-          {order.items.map((item) => (
-            <div key={item.product} className="flex justify-between text-[var(--text-muted)]">
-              <span>{item.name} × {item.quantity}</span>
-              <span className="font-semibold text-[var(--text-main)]">{formatMoney(item.price * item.quantity)}</span>
-            </div>
-          ))}
+        <div className="mt-3 space-y-3">
+          {order.items.map((item) => {
+            const image = getOrderItemImage(item);
+            return (
+              <div key={item.product} className="flex items-center gap-3 text-sm">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--section)]">
+                  {image ? <Image src={resolveAssetUrl(image)} alt="" fill className="object-cover" /> : null}
+                </div>
+                <span className="flex-1 text-[var(--text-muted)]">{item.name} × {item.quantity}</span>
+                <span className="font-semibold text-[var(--text-main)]">{formatMoney(item.price * item.quantity)}</span>
+              </div>
+            );
+          })}
         </div>
         <div className="mt-3 flex justify-between border-t border-[var(--border)] pt-3 text-base font-bold text-[var(--text-main)]">
           <span>Total</span>
           <span>{formatMoney(order.totalAmount)}</span>
         </div>
       </section>
+
+      <div className="mt-6 text-center">
+        <a href={buildStoreWhatsAppLink(order)} target="_blank" rel="noopener noreferrer" className="link text-sm">
+          Didn't open? Notify us on WhatsApp
+        </a>
+      </div>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <Link href="/account/orders" className="btn btn-soft">My Orders</Link>

@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { StatusBadge } from "@/components/status-badge";
 import { ErrorState, LoadingState } from "@/components/state";
-import { apiFetch, ApiError } from "@/lib/api";
+import { apiFetch, resolveAssetUrl, ApiError } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
+import { getOrderItemImage } from "@/lib/product-images";
 import type { Order } from "@/lib/types";
 
 export function OrderDetailView({ id }: { id: string }) {
@@ -35,7 +37,7 @@ export function OrderDetailView({ id }: { id: string }) {
   if (!order) return <LoadingState />;
 
   return (
-    <div className="card p-6">
+    <div className="card p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-[var(--text-main)]">Order #{order.orderNumber}</h1>
@@ -59,13 +61,19 @@ export function OrderDetailView({ id }: { id: string }) {
 
       <div className="mt-6 border-t border-[var(--border)] pt-5">
         <p className="text-xs font-bold uppercase tracking-wide text-[var(--text-muted)]">Items</p>
-        <div className="mt-3 space-y-2 text-sm">
-          {order.items.map((item) => (
-            <div key={item.product} className="flex justify-between text-[var(--text-muted)]">
-              <span>{item.name} × {item.quantity}</span>
-              <span className="font-semibold text-[var(--text-main)]">{formatMoney(item.price * item.quantity)}</span>
-            </div>
-          ))}
+        <div className="mt-3 space-y-3">
+          {order.items.map((item) => {
+            const image = getOrderItemImage(item);
+            return (
+              <div key={item.product} className="flex items-center gap-3 text-sm">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--section)]">
+                  {image ? <Image src={resolveAssetUrl(image)} alt="" fill className="object-cover" /> : null}
+                </div>
+                <span className="flex-1 text-[var(--text-muted)]">{item.name} × {item.quantity}</span>
+                <span className="font-semibold text-[var(--text-main)]">{formatMoney(item.price * item.quantity)}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
 

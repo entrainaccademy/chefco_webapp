@@ -290,13 +290,13 @@ body {
 .poster-copy a { display: inline-flex; align-items: center; gap: 20px; min-height: 48px; padding: 0 20px; border: 1px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 700; transition: background .2s, color .2s; }
 .poster-copy a:hover { background: #173e32; color: #fff; }
 .poster-visual { position: relative; margin: 15px 28px 32px 0; }.poster-visual img { padding: 12px; filter: drop-shadow(10px 24px 22px rgba(38, 38, 25, .18)); }
-.poster-number { position: absolute; right: 27px; top: 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; opacity: .6; }
 .poster-controls { position: absolute; z-index: 3; right: 28px; bottom: 24px; left: 5.8%; display: flex; align-items: center; gap: 10px; }
 .poster-count { min-width: 47px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; }
 .poster-progress { width: 90px; height: 2px; margin-right: auto; background: rgba(33, 53, 39, .25); }.poster-progress span { display: block; width: 0; height: 100%; background: #173e32; animation: poster-fill 5.5s linear forwards; }.poster-progress span.is-paused { animation-play-state: paused; }
 .poster-controls button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; font-family: Arial, sans-serif; font-size: 1.7rem; line-height: 1; transition: background .2s; }.poster-controls button:hover { background: rgba(255,255,255,.4); }
+@media (max-width: 640px) { .poster-arrow { display: none; } }
 @keyframes poster-fill { to { width: 100%; } }
-@media (max-width: 640px) { .poster-section { padding-top: 0; padding-bottom: 50px; }.poster-carousel { height: 560px; border-radius: 14px; }.poster-slide { grid-template-columns: 1fr; grid-template-rows: 45% 55%; }.poster-copy { justify-content: flex-start; padding: 33px 28px 0; }.poster-copy h2 { max-width: 300px; margin: 13px 0 18px; font-size: clamp(3.1rem, 12vw, 4.3rem); }.poster-copy a { min-height: 42px; }.poster-visual { margin: -3px 14px 38px; }.poster-visual img { padding: 0; }.poster-number { right: 20px; top: 19px; }.poster-controls { right: 18px; bottom: 17px; left: 28px; } }
+@media (max-width: 640px) { .poster-section { padding-top: 0; padding-bottom: 50px; }.poster-carousel { height: 560px; border-radius: 14px; }.poster-slide { grid-template-columns: 1fr; grid-template-rows: 45% 55%; }.poster-copy { justify-content: flex-start; padding: 33px 28px 0; }.poster-copy h2 { max-width: 300px; margin: 13px 0 18px; font-size: clamp(3.1rem, 12vw, 4.3rem); }.poster-copy a { min-height: 42px; }.poster-visual { margin: -3px 14px 38px; }.poster-visual img { padding: 0; }.poster-controls { right: 18px; bottom: 17px; left: 28px; } }
 @media (prefers-reduced-motion: reduce) { .poster-slide { transition: none; }.poster-progress span { animation: none; } }
 
 /* Spice-toned shopping links */
@@ -332,6 +332,9 @@ body {
 .login-form { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
 .login-form label { display: block; margin-bottom: 7px; color: #fff5e8; font-size: .78rem; font-weight: 600; }
 .login-input-wrap { position: relative; }.login-input-wrap input { display: block; width: 100%; height: 50px; padding: 0 45px 0 17px; outline: 0; border: 1px solid rgba(255, 250, 240, .38); border-radius: 999px; background: #78483b; color: white; font-size: .87rem; transition: border-color .2s, box-shadow .2s; }.login-input-wrap input::placeholder { color: #e2c8b4; }.login-input-wrap input:focus { border-color: #f7d5a5; box-shadow: 0 0 0 3px rgba(247, 213, 165, .2); }.login-input-wrap svg { position: absolute; top: 15px; right: 16px; width: 20px; height: 20px; color: #f4d9bc; pointer-events: none; }
+.login-input-toggle { position: absolute; top: 8px; right: 6px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; color: #f4d9bc; pointer-events: auto; transition: background .15s; }
+.login-input-toggle:hover { background: rgba(255, 250, 240, .12); }
+.login-input-toggle svg { position: static; }
 .login-help { align-self: flex-end; margin-top: -5px; color: #f2d3ad; font-size: .76rem; }.login-help:hover, .login-signup a:hover { text-decoration: underline; }
 .login-error { padding: 10px 12px; border-radius: 8px; background: #fff1dc; color: #8c2c1e; font-size: .8rem; }
 .login-submit { min-height: 51px; margin-top: 2px; border-radius: 999px; background: #fff7e9; color: #5c342b; font-size: .9rem; font-weight: 700; transition: background .2s, transform .2s; }.login-submit:hover { background: #f6d5aa; transform: translateY(-1px); }.login-submit:disabled { opacity: .65; cursor: wait; }

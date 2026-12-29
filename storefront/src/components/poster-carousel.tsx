@@ -34,14 +34,13 @@ export function PosterCarousel() {
               <Link href={poster.href} tabIndex={index === active ? 0 : -1}>{poster.action} <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="poster-visual"><Image src={poster.image} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-contain" /></div>
-            <span className="poster-number" aria-hidden="true">0{index + 1}</span>
           </div>
         ))}
         <div className="poster-controls">
           <span className="poster-count">0{active + 1} / 0{posters.length}</span>
           <div className="poster-progress" aria-hidden="true"><span key={`${active}-${paused}`} className={paused ? "is-paused" : ""} /></div>
-          <button type="button" onClick={() => move(-1)} aria-label="Previous poster">‹</button>
-          <button type="button" onClick={() => move(1)} aria-label="Next poster">›</button>
+          <button type="button" className="poster-arrow" onClick={() => move(-1)} aria-label="Previous poster">‹</button>
+          <button type="button" className="poster-arrow" onClick={() => move(1)} aria-label="Next poster">›</button>
         </div>
       </div>
     </section>

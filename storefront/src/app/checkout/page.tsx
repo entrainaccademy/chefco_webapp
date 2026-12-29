@@ -9,6 +9,7 @@ import { AddressForm } from "@/components/address-form";
 import { LoadingState, EmptyState, ErrorState } from "@/components/state";
 import { apiFetch, ApiError } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
+import { buildStoreWhatsAppLink } from "@/lib/whatsapp";
 import type { Address, Order, StoreSettings } from "@/lib/types";
 
 export default function CheckoutPage() {
@@ -66,6 +67,7 @@ export default function CheckoutPage() {
         }),
       });
       clear();
+      window.open(buildStoreWhatsAppLink(data.order), "_blank", "noopener,noreferrer");
       router.push(`/order-placed/${data.order._id}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not place your order");

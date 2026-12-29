@@ -11,7 +11,7 @@ export default function AccountOverviewPage() {
   if (!customer) return null;
 
   return (
-    <div className="card p-6">
+    <div className="card p-8">
       <h1 className="text-xl font-bold text-[var(--text-main)]">Hi, {customer.name.split(" ")[0]}</h1>
       <p className="mt-1 text-sm text-[var(--text-muted)]">{customer.email}</p>
 

@@ -39,7 +39,7 @@ export default function ProfilePage() {
   if (loading || !customer) return <LoadingState />;
 
   return (
-    <div className="card p-6">
+    <div className="card p-8">
       <h1 className="text-xl font-bold text-[var(--text-main)]">Personal Information</h1>
 
       <form onSubmit={onSubmit} className="mt-6 max-w-sm space-y-4">

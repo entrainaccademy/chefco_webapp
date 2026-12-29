@@ -13,3 +13,9 @@ export function getProductImages(product: Product): string[] {
   const matchingImage = addedImages[product.name.trim().toLowerCase()];
   return matchingImage ? [matchingImage] : [];
 }
+
+/** Same fallback, but for an order line item (which only has a name and one stored image). */
+export function getOrderItemImage(item: { name: string; image?: string }): string | undefined {
+  if (item.image) return item.image;
+  return addedImages[item.name.trim().toLowerCase()];
+}

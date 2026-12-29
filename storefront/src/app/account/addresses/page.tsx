@@ -45,7 +45,7 @@ export default function AddressesPage() {
   }
 
   return (
-    <div className="card p-6">
+    <div className="card p-8">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-[var(--text-main)]">Addresses</h1>
         {!adding && (

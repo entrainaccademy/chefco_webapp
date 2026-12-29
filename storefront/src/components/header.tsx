@@ -3,15 +3,34 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { apiFetch } from "@/lib/api";
 import { useAuth } from "./auth-context";
 import { useCart } from "./cart-context";
+import type { Category } from "@/lib/types";
 
 export function Header() {
   const { customer } = useAuth();
   const { totalItems } = useCart();
   const router = useRouter();
   const [search, setSearch] = useState("");
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const categoriesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    apiFetch<{ categories: Category[] }>("/user/categories").then((data) => setCategories(data.categories)).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    function onClickOutside(e: MouseEvent) {
+      if (categoriesRef.current && !categoriesRef.current.contains(e.target as Node)) {
+        setCategoriesOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
 
   function onSearch(e: FormEvent) {
     e.preventDefault();
@@ -28,9 +47,49 @@ export function Header() {
 
           <nav className="ml-8 hidden items-center gap-7 text-sm font-medium text-[var(--text-main)] md:flex">
             <Link href="/" className="hover:text-[var(--primary)]">Home</Link>
-            <Link href="/products" className="hover:text-[var(--primary)]">Shop all</Link>
-            <Link href="/about" className="hover:text-[var(--primary)]">Our story</Link>
-            <Link href="/contact" className="hover:text-[var(--primary)]">Contact</Link>
+            <Link href="/products" className="hover:text-[var(--primary)]">Products</Link>
+
+            <div ref={categoriesRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setCategoriesOpen((v) => !v)}
+                aria-expanded={categoriesOpen}
+                className="flex items-center gap-1 hover:text-[var(--primary)]"
+              >
+                Categories
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform ${categoriesOpen ? "rotate-180" : ""}`}>
+                  <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {categoriesOpen && (
+                <div className="absolute left-0 top-full mt-2 w-56 overflow-hidden rounded-2xl border border-[var(--border)] bg-white py-2 shadow-lg">
+                  {categories.length === 0 ? (
+                    <p className="px-4 py-2 text-sm text-[var(--text-muted)]">No categories yet</p>
+                  ) : (
+                    categories.map((c) => (
+                      <Link
+                        key={c._id}
+                        href={`/products?category=${c.slug}`}
+                        onClick={() => setCategoriesOpen(false)}
+                        className="block px-4 py-2 text-sm text-[var(--text-main)] hover:bg-[var(--section)] hover:text-[var(--primary)]"
+                      >
+                        {c.name}
+                      </Link>
+                    ))
+                  )}
+                  <Link
+                    href="/products"
+                    onClick={() => setCategoriesOpen(false)}
+                    className="mt-1 block border-t border-[var(--border)] px-4 pt-2 text-sm font-semibold text-[var(--primary)]"
+                  >
+                    All products
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            <Link href="/about" className="hover:text-[var(--primary)]">About</Link>
+            <Link href="/contact" className="hover:text-[var(--primary)]">Contact Us</Link>
           </nav>
 
           <form onSubmit={onSearch} className="ml-auto hidden flex-1 max-w-sm sm:flex">

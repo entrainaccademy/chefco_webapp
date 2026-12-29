@@ -4,6 +4,7 @@ import { AuthProvider } from "@/components/auth-context";
 import { CartProvider } from "@/components/cart-context";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { WhatsAppChatButton } from "@/components/whatsapp-chat-button";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Header />
             <main className="min-h-[60vh]">{children}</main>
             <Footer />
+            <WhatsAppChatButton />
           </CartProvider>
         </AuthProvider>
       </body>
