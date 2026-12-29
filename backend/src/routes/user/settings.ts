@@ -28,6 +28,13 @@ userSettingsRouter.get("/", async (_req, res, next) => {
         phone: settings.phone,
         address: settings.address,
         deliveryCharge: settings.deliveryCharge,
+        supportEmail: settings.supportEmail,
+        whatsappNumber: settings.whatsappNumber,
+        aboutUs: settings.aboutUs,
+        termsAndConditions: settings.termsAndConditions,
+        privacyPolicy: settings.privacyPolicy,
+        shippingPolicy: settings.shippingPolicy,
+        returnCancellationPolicy: settings.returnCancellationPolicy,
       },
     });
   } catch (error) {

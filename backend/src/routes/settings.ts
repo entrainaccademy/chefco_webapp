@@ -12,6 +12,13 @@ const settingsInput = z.object({
   phone: z.string().trim().optional(),
   address: z.string().trim().optional(),
   deliveryCharge: z.number().min(0),
+  supportEmail: z.string().trim().email().optional(),
+  whatsappNumber: z.string().trim().optional(),
+  aboutUs: z.string().trim().optional(),
+  termsAndConditions: z.string().trim().optional(),
+  privacyPolicy: z.string().trim().optional(),
+  shippingPolicy: z.string().trim().optional(),
+  returnCancellationPolicy: z.string().trim().optional(),
 });
 
 async function getOrCreateSettings() {

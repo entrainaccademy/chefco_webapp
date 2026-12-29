@@ -59,6 +59,7 @@ export async function apiUpload(file: File): Promise<{ url: string }> {
 /** Resolves a backend-relative path (e.g. "/uploads/x.jpg") to an absolute URL. */
 export function resolveAssetUrl(pathOrUrl: string) {
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
+  if (pathOrUrl.startsWith("/images/")) return pathOrUrl;
   return `${API_URL.replace(/\/api$/, "")}${pathOrUrl}`;
 }
 

@@ -4,6 +4,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { HttpError } from "../middleware/errors.js";
 import { ORDER_STATUSES, Order } from "../models/Order.js";
 import { Product } from "../models/Product.js";
+import { emitNewOrder, onNewOrder } from "../events/orderEvents.js";
 import { generateOrderNumber } from "../utils/orderNumber.js";
 import { canUpdateOrderStatus } from "../utils/orderStatus.js";
 
@@ -43,6 +44,27 @@ ordersRouter.get("/", async (req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+
+/** Server-Sent Events stream: pushes an event each time a new order is placed, for the admin to alert on. */
+ordersRouter.get("/stream", (req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    Connection: "keep-alive",
+  });
+  res.write(": connected\n\n");
+
+  const unsubscribe = onNewOrder((order) => {
+    res.write(`event: new-order\ndata: ${JSON.stringify(order)}\n\n`);
+  });
+
+  const heartbeat = setInterval(() => res.write(": ping\n\n"), 25000);
+
+  req.on("close", () => {
+    clearInterval(heartbeat);
+    unsubscribe();
+  });
 });
 
 ordersRouter.get("/:id", async (req, res, next) => {

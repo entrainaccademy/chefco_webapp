@@ -2,9 +2,10 @@ import { Router } from "express";
 import { z } from "zod";
 import { requireCustomerAuth } from "../../middleware/customerAuth.js";
 import { HttpError } from "../../middleware/errors.js";
-import { Customer } from "../../models/Customer.js";
+import { Customer, formatAddress } from "../../models/Customer.js";
 import { Order } from "../../models/Order.js";
 import { Product } from "../../models/Product.js";
+import { emitNewOrder } from "../../events/orderEvents.js";
 import { generateOrderNumber } from "../../utils/orderNumber.js";
 
 export const userOrdersRouter = Router();
@@ -20,7 +21,7 @@ const orderInput = z.object({
       }),
     )
     .min(1),
-  address: z.string().trim().optional(),
+  addressId: z.string().min(1),
   notes: z.string().trim().optional(),
 });
 
@@ -97,13 +98,13 @@ userOrdersRouter.get("/:id", async (req, res, next) => {
  *                   properties:
  *                     product: { type: string }
  *                     quantity: { type: integer, minimum: 1 }
- *               address: { type: string }
+ *               addressId: { type: string, description: 'One of the customer''s saved address ids' }
  *               notes: { type: string }
  *     responses:
  *       201:
  *         description: Order created
  *       400:
- *         description: A product in the order does not exist
+ *         description: A product in the order does not exist, or the address id is unknown
  *       401:
  *         description: Not authenticated
  */
@@ -113,6 +114,9 @@ userOrdersRouter.post("/", async (req, res, next) => {
 
     const customer = await Customer.findById(req.customerId);
     if (!customer) throw new HttpError(401, "Not authenticated");
+
+    const address = customer.addresses.id(data.addressId);
+    if (!address) throw new HttpError(400, "Unknown delivery address");
 
     const productIds = data.items.map((item) => item.product);
     const products = await Product.find({ _id: { $in: productIds }, isActive: true });
@@ -138,13 +142,14 @@ userOrdersRouter.post("/", async (req, res, next) => {
       customer: {
         name: customer.name,
         phone: customer.phone,
-        address: data.address ?? customer.address,
+        address: formatAddress(address),
       },
       items,
       totalAmount,
       notes: data.notes,
     });
 
+    emitNewOrder(order);
     res.status(201).json({ order });
   } catch (error) {
     next(error);

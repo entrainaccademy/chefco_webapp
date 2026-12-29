@@ -10,6 +10,18 @@ interface ImageUploaderProps {
   multiple?: boolean;
 }
 
+const libraryImages = [
+  { src: "/images/images.jpg", label: "Chilli and garlic" },
+  { src: "/images/images1.jpg", label: "Spread collection" },
+  { src: "/images/images2.jpg", label: "Chocolate whisk" },
+  { src: "/images/images4.jpg", label: "Chocolate stack" },
+  { src: "/images/powder.jpg", label: "Red chilli powder" },
+  { src: "/images/pistacchiospread.jpg", label: "Pistachio spread" },
+  { src: "/images/nutella.jpg", label: "Nutella" },
+  { src: "/images/hazelnutspread.jpg", label: "Hazelnut spread" },
+  { src: "/images/Biscoffspread.jpg", label: "Biscoff spread" },
+];
+
 export function ImageUploader({ images, onChange, multiple = false }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -36,6 +48,14 @@ export function ImageUploader({ images, onChange, multiple = false }: ImageUploa
 
   function removeAt(index: number) {
     onChange(images.filter((_, i) => i !== index));
+  }
+
+  function selectLibraryImage(src: string) {
+    if (multiple) {
+      if (!images.includes(src)) onChange([...images, src]);
+    } else {
+      onChange([src]);
+    }
   }
 
   return (
@@ -72,6 +92,20 @@ export function ImageUploader({ images, onChange, multiple = false }: ImageUploa
         className="hidden"
         onChange={(e) => handleFiles(e.target.files)}
       />
+      <div className="mt-5">
+        <p className="admin-label">Choose from added images</p>
+        <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {libraryImages.map(({ src, label }) => {
+            const selected = images.includes(src);
+            return (
+              <button key={src} type="button" onClick={() => selectLibraryImage(src)} aria-pressed={selected} className={`overflow-hidden rounded-xl border bg-white text-left transition hover:border-[#0f766e] ${selected ? "border-[#0f766e] ring-2 ring-[#0f766e]/20" : "border-[#d8e8e5]"}`}>
+                <span className="relative block aspect-square w-full bg-[#f4faf8]"><Image src={src} alt="" fill sizes="(max-width: 640px) 45vw, 150px" className="object-cover" /></span>
+                <span className="block px-2 py-2 text-xs font-medium text-[#183735]">{label}{selected ? " ✓" : ""}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   );

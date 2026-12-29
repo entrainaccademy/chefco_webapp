@@ -13,7 +13,6 @@ const registerSchema = z.object({
   name: z.string().trim().min(1),
   email: z.string().trim().email(),
   phone: z.string().trim().min(1),
-  address: z.string().trim().optional(),
   password: z.string().min(6),
 });
 
@@ -25,7 +24,6 @@ const loginSchema = z.object({
 const profileInput = z.object({
   name: z.string().trim().min(1).optional(),
   phone: z.string().trim().min(1).optional(),
-  address: z.string().trim().optional(),
 });
 
 const passwordInput = z.object({
@@ -45,14 +43,12 @@ function toSafeCustomer(customer: {
   name: string;
   email: string;
   phone: string;
-  address?: string;
 }) {
   return {
     id: customer._id,
     name: customer.name,
     email: customer.email,
     phone: customer.phone,
-    address: customer.address,
   };
 }
 
@@ -73,7 +69,6 @@ function toSafeCustomer(customer: {
  *               name: { type: string }
  *               email: { type: string, format: email }
  *               phone: { type: string }
- *               address: { type: string }
  *               password: { type: string, minLength: 6 }
  *     responses:
  *       201:
@@ -95,7 +90,6 @@ userAuthRouter.post("/register", async (req, res, next) => {
       name: data.name,
       email: data.email,
       phone: data.phone,
-      address: data.address,
       passwordHash,
     });
 
@@ -203,7 +197,6 @@ userAuthRouter.get("/me", requireCustomerAuth, async (req, res, next) => {
  *             properties:
  *               name: { type: string }
  *               phone: { type: string }
- *               address: { type: string }
  *     responses:
  *       200:
  *         description: Updated customer

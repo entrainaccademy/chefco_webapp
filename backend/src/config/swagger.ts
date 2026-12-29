@@ -19,8 +19,10 @@ const options: swaggerJsdoc.Options = {
     servers: [{ url: "/api", description: "API base path" }],
     tags: [
       { name: "User Auth", description: "Customer account registration, login, and profile" },
+      { name: "User Addresses", description: "Managing the logged-in customer's saved delivery addresses" },
       { name: "User Catalog", description: "Browsing categories, products, and store settings" },
       { name: "User Orders", description: "Placing and viewing the logged-in customer's orders" },
+      { name: "User Help", description: "FAQs and submitting support requests" },
     ],
     components: {
       securitySchemes: {

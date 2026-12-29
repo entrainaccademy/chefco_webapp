@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { apiFetch, ApiError } from "@/lib/api";
+import { apiFetch, ApiError, resolveAssetUrl } from "@/lib/api";
 import type { Category } from "@/lib/types";
 import { TablePagination, useTablePagination } from "../table-pagination";
 
@@ -59,7 +60,7 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
         <tbody>
           {pagination.visibleItems.map((category) => (
             <tr key={category._id}>
-              <td className="px-4 py-3 font-medium text-gray-900">{category.name}</td>
+              <td className="px-4 py-3 font-medium text-gray-900"><div className="flex items-center gap-3">{category.image ? <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-gray-200"><Image src={resolveAssetUrl(category.image)} alt="" fill sizes="48px" className="object-cover" unoptimized /></span> : <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 text-[9px] text-gray-500">No image</span>}<span>{category.name}</span></div></td>
               <td className="px-4 py-3 text-gray-500">{category.slug}</td>
               <td className="px-4 py-3">
                 <span
