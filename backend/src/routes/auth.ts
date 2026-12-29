@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { z } from "zod";
-import { env } from "../config/env.js";
 import { requireAuth } from "../middleware/auth.js";
 import { HttpError } from "../middleware/errors.js";
 import { Admin } from "../models/Admin.js";
 import { AUTH_COOKIE_NAME, signAdminToken } from "../utils/jwt.js";
 import { verifyPassword } from "../utils/password.js";
+import { clearCookieOptions, sessionCookieOptions } from "../utils/cookies.js";
 
 export const authRouter = Router();
 
@@ -14,12 +14,7 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-const cookieOptions = {
-  httpOnly: true,
-  sameSite: "lax" as const,
-  secure: env.NODE_ENV === "production",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-};
+const cookieOptions = sessionCookieOptions(7 * 24 * 60 * 60 * 1000);
 
 authRouter.post("/login", async (req, res, next) => {
   try {
@@ -39,7 +34,7 @@ authRouter.post("/login", async (req, res, next) => {
 });
 
 authRouter.post("/logout", (_req, res) => {
-  res.clearCookie(AUTH_COOKIE_NAME, { httpOnly: true, sameSite: "lax", secure: env.NODE_ENV === "production" });
+  res.clearCookie(AUTH_COOKIE_NAME, clearCookieOptions());
   res.status(204).end();
 });
 

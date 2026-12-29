@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { z } from "zod";
-import { env } from "../../config/env.js";
 import { requireCustomerAuth } from "../../middleware/customerAuth.js";
 import { HttpError } from "../../middleware/errors.js";
 import { Customer } from "../../models/Customer.js";
 import { CUSTOMER_AUTH_COOKIE_NAME, signCustomerToken } from "../../utils/jwt.js";
 import { hashPassword, verifyPassword } from "../../utils/password.js";
+import { clearCookieOptions, sessionCookieOptions } from "../../utils/cookies.js";
 
 export const userAuthRouter = Router();
 
@@ -31,12 +31,7 @@ const passwordInput = z.object({
   newPassword: z.string().min(6),
 });
 
-const cookieOptions = {
-  httpOnly: true,
-  sameSite: "lax" as const,
-  secure: env.NODE_ENV === "production",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-};
+const cookieOptions = sessionCookieOptions(7 * 24 * 60 * 60 * 1000);
 
 function toSafeCustomer(customer: {
   _id: string;
@@ -154,7 +149,7 @@ userAuthRouter.post("/login", async (req, res, next) => {
  *         description: Logged out
  */
 userAuthRouter.post("/logout", (_req, res) => {
-  res.clearCookie(CUSTOMER_AUTH_COOKIE_NAME, { httpOnly: true, sameSite: "lax", secure: env.NODE_ENV === "production" });
+  res.clearCookie(CUSTOMER_AUTH_COOKIE_NAME, clearCookieOptions());
   res.status(204).end();
 });
 

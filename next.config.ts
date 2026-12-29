@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: [{ protocol: "http", hostname: "localhost", port: "4000" }],
+    remotePatterns: [
+      { protocol: "http", hostname: "localhost", port: "4000" },
+      { protocol: "https", hostname: "**.onrender.com" },
+    ],
   },
   turbopack: {
     rules: {
