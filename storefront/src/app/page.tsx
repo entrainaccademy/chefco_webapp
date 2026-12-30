@@ -9,11 +9,13 @@ import { CategoryImage } from "@/components/category-image";
 import { EmptyState } from "@/components/state";
 import type { Category, Product } from "@/lib/types";
 import { contact } from "@/lib/contact";
+import { uniqueCategories } from "@/lib/unique-categories";
 
 const categoryArtwork = [
   { name: "Savoury premixes", image: "/images/hero-savory-powders.png", search: "powder", pattern: /savour|savory|premix|broast|fried chicken|mayo|cheese powder/i },
   { name: "Mojito syrups", image: "/images/hero-syrups.png", search: "syrup", pattern: /syrup|mojito|drink|beverage/i },
-  { name: "Dessert ingredients", image: "/images/category-desserts.png", search: "spread", pattern: /dessert|spread|baklava|kunafa|pastry|sweet/i },
+  { name: "Dessert spreads", image: "/images/hero-spread.png", search: "spread", pattern: /spread|chocolate|pistachio/i },
+  { name: "Pastry & dessert ingredients", image: "/images/hero-pastry.png", search: "kunafa", pattern: /pastry|baklava|kunafa|dough|sheet|dessert/i },
   { name: "Packaging materials", image: "/images/category-packaging.png", search: "packaging", pattern: /packag|material|container|box/i },
   { name: "PET cans", image: "/images/category-pet-cans.png", search: "PET", pattern: /pet|can|bottle/i },
 ];
@@ -41,13 +43,14 @@ async function getCategories(): Promise<Category[]> {
 
 export default async function HomePage() {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  const visibleCategories = uniqueCategories(categories);
   return (
     <div className="home-page">
       <section className="home-hero">
         <div className="page-container hero-grid">
           <div className="hero-copy">
-            <h1>Stock your kitchen with <em>better flavour.</em></h1>
-            <div className="hero-actions"><Link href="/products" className="btn btn-dark">Shop all products</Link><Link href="/#categories" className="hero-text-link">Browse categories</Link></div>
+            <h1><span>Syrups,</span><span>spreads,</span><span>premixes.</span></h1>
+            <div className="hero-actions"><Link href="/products" className="btn btn-dark">Shop products</Link><Link href="/#categories" className="hero-text-link">Categories</Link></div>
           </div>
           <div className="hero-art"><HeroArtCarousel /></div>
         </div>
@@ -55,7 +58,7 @@ export default async function HomePage() {
       <section id="categories" className="page-container featured-category-section">
         <div className="section-heading"><h2>Categories</h2></div>
         <div className="featured-category-grid">
-          {categories.length > 0 ? categories.map((category) => {
+          {visibleCategories.length > 0 ? visibleCategories.map((category) => {
             const artwork = categoryImage(category);
             return (
               <Link key={category._id} href={`/products?category=${encodeURIComponent(category.slug)}`} className="featured-category-card">

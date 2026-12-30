@@ -6,6 +6,7 @@ import { apiFetch, ApiError } from "@/lib/api";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState, ErrorState, LoadingState } from "@/components/state";
 import type { Category, Product } from "@/lib/types";
+import { uniqueCategories } from "@/lib/unique-categories";
 
 type SortKey = "newest" | "price-asc" | "price-desc" | "name-asc";
 
@@ -22,7 +23,7 @@ function ProductsList() {
   const sort = (params.get("sort") as SortKey | null) ?? "newest";
 
   useEffect(() => {
-    apiFetch<{ categories: Category[] }>("/user/categories").then((data) => setCategories(data.categories)).catch(() => {});
+    apiFetch<{ categories: Category[] }>("/user/categories").then((data) => setCategories(uniqueCategories(data.categories))).catch(() => {});
   }, []);
 
   useEffect(() => {

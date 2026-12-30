@@ -29,7 +29,7 @@ export function OrderPlacedView({ id }: { id: string }) {
     <div className="page-container order-placed-page">
       <div className="order-placed-heading">
         <span className="order-placed-check"><CheckIcon /></span>
-        <div><span className="order-placed-eyebrow">Chefco order</span><h1>Order received.</h1><p>Order #{order.orderNumber}</p></div>
+        <div><h1>Order received.</h1><p>Order #{order.orderNumber}</p></div>
       </div>
       <div className={`order-placed-grid${images.length ? "" : " no-image"}`}>
         {images.length > 0 && <div className="order-placed-visual">

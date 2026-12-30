@@ -17,6 +17,12 @@ const categoryInput = z.object({
   isActive: z.boolean().optional(),
 });
 
+async function assertUniqueName(name: string, exceptId?: string) {
+  const exactName = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
+  const existing = await Category.exists({ name: exactName, ...(exceptId ? { _id: { $ne: exceptId } } : {}) });
+  if (existing) throw new HttpError(409, "A category with this name already exists");
+}
+
 categoriesRouter.get("/", async (_req, res, next) => {
   try {
     const categories = await Category.find().sort({ name: 1 });
@@ -39,6 +45,7 @@ categoriesRouter.get("/:id", async (req, res, next) => {
 categoriesRouter.post("/", async (req, res, next) => {
   try {
     const data = categoryInput.parse(req.body);
+    await assertUniqueName(data.name);
     const slug = await uniqueSlug(data.name, (candidate) =>
       Category.exists({ slug: candidate }).then(Boolean),
     );
@@ -55,6 +62,7 @@ categoriesRouter.put("/:id", async (req, res, next) => {
     const data = categoryInput.partial().parse(req.body);
     const category = await Category.findById(req.params.id);
     if (!category) throw new HttpError(404, "Category not found");
+    if (data.name) await assertUniqueName(data.name, req.params.id);
     const previous = category.toObject();
 
     if (data.name && slugify(data.name) !== category.slug.replace(/-\d+$/, "")) {

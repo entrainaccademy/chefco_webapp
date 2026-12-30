@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api";
 import { useAuth } from "./auth-context";
 import { useCart } from "./cart-context";
 import type { Category } from "@/lib/types";
+import { uniqueCategories } from "@/lib/unique-categories";
 
 export function Header() {
   const { customer } = useAuth();
@@ -19,7 +20,7 @@ export function Header() {
   const categoriesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    apiFetch<{ categories: Category[] }>("/user/categories").then((data) => setCategories(data.categories)).catch(() => {});
+    apiFetch<{ categories: Category[] }>("/user/categories").then((data) => setCategories(uniqueCategories(data.categories))).catch(() => {});
   }, []);
 
   useEffect(() => {
