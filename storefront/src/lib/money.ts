@@ -10,5 +10,6 @@ export function formatMoney(amount: number) {
 
 export function formatPackSize(size?: number, unit?: string) {
   if (!size || !unit) return null;
-  return `${size}${unit}`;
+  if (size === 1 && unit === "pcs") return null;
+  return `${size} ${unit}`;
 }

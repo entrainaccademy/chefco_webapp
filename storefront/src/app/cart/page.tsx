@@ -17,8 +17,8 @@ export default function CartPage() {
   const hasStockIssue = lines.some((line) => line.quantity > line.stock);
 
   return (
-    <div className="page-container cart-page">
-      <div className="cart-heading"><h1>Your cart</h1>{lines.length > 0 && <span>{totalItems} {totalItems === 1 ? "item" : "items"}</span>}</div>
+    <div className={`page-container cart-page${lines.length === 0 ? " cart-page-empty" : ""}`}>
+      {lines.length > 0 && <div className="cart-heading"><h1>Your cart</h1><span>{totalItems} {totalItems === 1 ? "item" : "items"}</span></div>}
 
       {lines.length === 0 ? (
         <section className="cart-empty">
