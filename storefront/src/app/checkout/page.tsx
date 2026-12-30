@@ -10,11 +10,11 @@ import { LoadingState, EmptyState, ErrorState } from "@/components/state";
 import { apiFetch, ApiError } from "@/lib/api";
 import { formatMoney } from "@/lib/money";
 import { buildStoreWhatsAppLink } from "@/lib/whatsapp";
-import type { Address, Order, StoreSettings } from "@/lib/types";
+import type { Address, Order, Product, StoreSettings } from "@/lib/types";
 
 export default function CheckoutPage() {
   const { customer, loading: authLoading } = useAuth();
-  const { lines, subtotal, clear } = useCart();
+  const { lines, subtotal, clear, syncStock } = useCart();
   const router = useRouter();
 
   const [addresses, setAddresses] = useState<Address[] | null>(null);
@@ -58,6 +58,22 @@ export default function CheckoutPage() {
     if (!selected) return setError("Choose a delivery address");
     setPlacing(true);
     try {
+      const availability = await Promise.all(lines.map(async (line) => {
+        try {
+          const data = await apiFetch<{ product: Product }>(`/user/products/${line.productId}`);
+          return { line, stock: data.product.stock };
+        } catch (error) {
+          if (error instanceof ApiError && error.status === 404) return { line, stock: 0 };
+          throw error;
+        }
+      }));
+      for (const { line, stock } of availability) {
+        if (stock !== line.stock) syncStock(line.productId, stock);
+      }
+      const unavailable = availability.find(({ line, stock }) => line.quantity > stock);
+      if (unavailable) {
+        throw new Error(`${unavailable.line.name}: only ${unavailable.stock} in stock. Update your cart before ordering.`);
+      }
       const data = await apiFetch<{ order: Order }>("/user/orders", {
         method: "POST",
         body: JSON.stringify({
@@ -70,7 +86,7 @@ export default function CheckoutPage() {
       window.open(buildStoreWhatsAppLink(data.order), "_blank", "noopener,noreferrer");
       router.push(`/order-placed/${data.order._id}`);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Could not place your order");
+      setError(err instanceof Error ? err.message : "Could not place your order");
     } finally {
       setPlacing(false);
     }

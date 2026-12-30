@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { authRouter } from "./auth.js";
+import { auditLogsRouter } from "./auditLogs.js";
 import { categoriesRouter } from "./categories.js";
 import { customersRouter } from "./customers.js";
 import { dashboardRouter } from "./dashboard.js";
@@ -16,6 +17,7 @@ export const apiRouter = Router();
 
 apiRouter.use("/health", healthRouter);
 apiRouter.use("/auth", authRouter);
+apiRouter.use("/audit-logs", auditLogsRouter);
 apiRouter.use("/categories", categoriesRouter);
 apiRouter.use("/products", productsRouter);
 apiRouter.use("/orders", ordersRouter);

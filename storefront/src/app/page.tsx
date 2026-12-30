@@ -9,9 +9,22 @@ import { EmptyState } from "@/components/state";
 import type { Category, Product } from "@/lib/types";
 import { contact } from "@/lib/contact";
 
+const categoryArtwork = [
+  { name: "Savoury premixes", image: "/images/hero-savory-powders.png", search: "powder", pattern: /savour|savory|premix|broast|fried chicken|mayo|cheese powder/i },
+  { name: "Mojito syrups", image: "/images/hero-syrups.png", search: "syrup", pattern: /syrup|mojito|drink|beverage/i },
+  { name: "Dessert ingredients", image: "/images/category-desserts.png", search: "spread", pattern: /dessert|spread|baklava|kunafa|pastry|sweet/i },
+  { name: "Packaging materials", image: "/images/category-packaging.png", search: "packaging", pattern: /packag|material|container|box/i },
+  { name: "PET cans", image: "/images/category-pet-cans.png", search: "PET", pattern: /pet|can|bottle/i },
+];
+
+function categoryImage(category: Category) {
+  if (category.image) return { src: resolveAssetUrl(category.image), uploaded: true };
+  return { src: categoryArtwork.find((art) => art.pattern.test(category.name))?.image ?? "/images/hero-spices.png", uploaded: false };
+}
+
 async function getProducts(): Promise<Product[]> {
   try {
-    const res = await fetch(`${API_URL}/user/products`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_URL}/user/products`, { next: { revalidate: 5 } });
     if (!res.ok) return [];
     return (await res.json()).products ?? [];
   } catch { return []; }
@@ -40,22 +53,22 @@ export default async function HomePage() {
       </section>
       <section id="categories" className="page-container featured-category-section">
         <div className="section-heading"><h2>Categories</h2></div>
-        {categories.length === 0 ? (
-          <EmptyState title="Categories coming soon" />
-        ) : (
-          <div className="featured-category-grid">
-            {categories.map((category) => (
-              <Link key={category._id} href={`/products?category=${category.slug}`} className="featured-category-card">
-                <span className="featured-category-image">
-                  {category.image && (
-                    <Image src={resolveAssetUrl(category.image)} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 18vw" className="object-cover" />
-                  )}
-                </span>
+        <div className="featured-category-grid">
+          {categories.length > 0 ? categories.map((category) => {
+            const artwork = categoryImage(category);
+            return (
+              <Link key={category._id} href={`/products?category=${encodeURIComponent(category.slug)}`} className="featured-category-card">
+                <span className="featured-category-image"><Image src={artwork.src} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 18vw" className={artwork.uploaded ? "object-cover" : "object-contain featured-category-art"} /></span>
                 <span className="featured-category-name">{category.name}</span>
               </Link>
-            ))}
-          </div>
-        )}
+            );
+          }) : categoryArtwork.map((category) => (
+            <Link key={category.name} href={`/products?search=${encodeURIComponent(category.search)}`} className="featured-category-card">
+              <span className="featured-category-image"><Image src={category.image} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 18vw" className="object-contain featured-category-art" /></span>
+              <span className="featured-category-name">{category.name}</span>
+            </Link>
+          ))}
+        </div>
       </section>
       <PosterCarousel />
       <section className="home-shop-section page-container">

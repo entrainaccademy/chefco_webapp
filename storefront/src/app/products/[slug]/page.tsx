@@ -11,7 +11,7 @@ import { getProductImages } from "@/lib/product-images";
 import type { Category, Product } from "@/lib/types";
 
 async function getProduct(slug: string): Promise<Product | null> {
-  const res = await fetch(`${API_URL}/user/products/${slug}`, { next: { revalidate: 60 } });
+  const res = await fetch(`${API_URL}/user/products/${slug}`, { next: { revalidate: 5 } });
   if (!res.ok) return null;
   const data = await res.json();
   return data.product;
@@ -60,7 +60,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
           {product.description && <p className="product-detail-description">{product.description}</p>}
           <p className="product-detail-price">{formatMoney(product.price)}</p>
           {pack && <div className="product-detail-pack"><span>Pack size</span><strong>{pack}</strong></div>}
-          <p className="product-detail-stock">{product.stock > 0 ? "In stock" : "Out of stock"}</p>
+          <p className="product-detail-stock">{product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}</p>
           <AddToCartBox product={product} />
         </div>
       </div>

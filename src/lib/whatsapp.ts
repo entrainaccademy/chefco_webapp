@@ -2,13 +2,14 @@ import { formatOrderStatus } from "./order-status";
 import type { Order } from "./types";
 
 export function buildOrderMessage(order: Order) {
+  const productsTotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const lines = [
     `Hi ${order.customer.name}, thank you for your order *#${order.orderNumber}* from Chefco!`,
     "",
     "Items:",
     ...order.items.map((item) => `- ${item.quantity} x ${item.name} - ₹${(item.price * item.quantity).toFixed(2)}`),
     "",
-    `Total: ₹${order.totalAmount.toFixed(2)}`,
+    `Products total: ₹${productsTotal.toFixed(2)}`,
     `Status: ${formatOrderStatus(order.status)}`,
   ];
 

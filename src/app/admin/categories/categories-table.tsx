@@ -41,11 +41,11 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
 
   return (
     <div>
-      <div className="admin-list-toolbar">
+      <div className="admin-list-toolbar admin-category-toolbar">
         <div className="admin-search"><label htmlFor="category-search" className="admin-label">Search categories</label><input id="category-search" className="admin-field" type="search" placeholder="Name or slug" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
         <div className="admin-filter"><label htmlFor="category-status-filter" className="admin-label">Status</label><select id="category-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+        <p className="admin-list-count">Showing {filteredCategories.length} of {categories.length} categories</p>
       </div>
-      <p className="admin-list-count">Showing {filteredCategories.length} of {categories.length} categories</p>
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
       {filteredCategories.length === 0 ? <p className="admin-empty">No categories match your search or filters.</p> : <div className="admin-table-wrap">
       <table className="admin-table">

@@ -9,6 +9,7 @@ import { formatMoney, formatPackSize } from "@/lib/money";
 
 export default function CartPage() {
   const { lines, subtotal, updateQuantity, removeItem } = useCart();
+  const hasStockIssue = lines.some((line) => line.quantity > line.stock);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
@@ -35,6 +36,7 @@ export default function CartPage() {
                     <p className="font-semibold text-[var(--text-main)]">{line.name}</p>
                     {pack && <p className="text-xs text-[var(--text-muted)]">{pack}</p>}
                     <p className="mt-1 font-bold text-[var(--primary)]">{formatMoney(line.price)}</p>
+                    {line.quantity > line.stock && <p className="mt-1 text-xs font-semibold text-[var(--error)]">Only {line.stock} available. Reduce quantity or remove this item.</p>}
 
                     <div className="mt-auto flex items-center justify-between pt-2">
                       <div className="flex items-center overflow-hidden rounded-full border border-[var(--border)]">
@@ -78,7 +80,7 @@ export default function CartPage() {
               <span className="font-semibold text-[var(--text-main)]">{formatMoney(subtotal)}</span>
             </div>
             <div className="mt-6 border-t border-[var(--border)] pt-4">
-              <Link href="/checkout" className="btn btn-primary w-full">Checkout</Link>
+              {hasStockIssue ? <p className="text-sm text-[var(--error)]">Update your cart before checkout.</p> : <Link href="/checkout" className="btn btn-primary w-full">Checkout</Link>}
             </div>
           </div>
         </div>

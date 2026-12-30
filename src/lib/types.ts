@@ -63,6 +63,18 @@ export interface Customer {
   lastOrderAt: string;
 }
 
+export interface AuditLog {
+  _id: string;
+  actorName: string;
+  actorEmail: string;
+  action: string;
+  entityType: string;
+  entityId?: string;
+  entityLabel: string;
+  details?: string;
+  createdAt: string;
+}
+
 export interface Settings {
   storeName: string;
   phone?: string;

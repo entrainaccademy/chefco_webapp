@@ -3,9 +3,10 @@ import { z } from "zod";
 import { requireAuth } from "../middleware/auth.js";
 import { HttpError } from "../middleware/errors.js";
 import { Admin } from "../models/Admin.js";
-import { AUTH_COOKIE_NAME, signAdminToken } from "../utils/jwt.js";
+import { AUTH_COOKIE_NAME, signAdminToken, verifyAdminToken } from "../utils/jwt.js";
 import { verifyPassword } from "../utils/password.js";
 import { clearCookieOptions, sessionCookieOptions } from "../utils/cookies.js";
+import { recordAudit } from "../utils/audit.js";
 
 export const authRouter = Router();
 
@@ -26,6 +27,8 @@ authRouter.post("/login", async (req, res, next) => {
     }
 
     const token = signAdminToken({ adminId: admin._id.toString() });
+    req.adminId = admin._id.toString();
+    await recordAudit(req, { action: "Signed in", entityType: "session", entityLabel: "Admin login" });
     res.cookie(AUTH_COOKIE_NAME, token, cookieOptions);
     res.json({ admin: { id: admin._id, name: admin.name, email: admin.email } });
   } catch (error) {
@@ -33,7 +36,16 @@ authRouter.post("/login", async (req, res, next) => {
   }
 });
 
-authRouter.post("/logout", (_req, res) => {
+authRouter.post("/logout", async (req, res) => {
+  try {
+    const token = req.cookies?.[AUTH_COOKIE_NAME];
+    if (token) {
+      req.adminId = verifyAdminToken(token).adminId;
+      await recordAudit(req, { action: "Signed out", entityType: "session", entityLabel: "Admin logout" });
+    }
+  } catch {
+    // An expired session can still be cleared.
+  }
   res.clearCookie(AUTH_COOKIE_NAME, clearCookieOptions());
   res.status(204).end();
 });

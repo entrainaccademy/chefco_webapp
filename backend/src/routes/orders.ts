@@ -7,6 +7,8 @@ import { Product } from "../models/Product.js";
 import { emitNewOrder, onNewOrder } from "../events/orderEvents.js";
 import { generateOrderNumber } from "../utils/orderNumber.js";
 import { canUpdateOrderStatus } from "../utils/orderStatus.js";
+import { releaseStock, reserveStock } from "../utils/stock.js";
+import { recordAudit } from "../utils/audit.js";
 
 export const ordersRouter = Router();
 
@@ -100,14 +102,23 @@ ordersRouter.post("/", async (req, res, next) => {
     const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const orderNumber = await generateOrderNumber();
 
-    const order = await Order.create({
+    await reserveStock(items, false);
+    let order;
+    try {
+      order = await Order.create({
       orderNumber,
       customer: data.customer,
       items,
       totalAmount,
+      stockReserved: true,
       notes: data.notes,
-    });
+      });
+    } catch (error) {
+      await releaseStock(items);
+      throw error;
+    }
 
+    await recordAudit(req, { action: "Created", entityType: "order", entityId: order._id.toString(), entityLabel: order.orderNumber, details: `${items.length} item(s); total ₹${totalAmount.toFixed(2)}` });
     res.status(201).json({ order });
   } catch (error) {
     next(error);
@@ -128,6 +139,8 @@ ordersRouter.patch("/:id/status", async (req, res, next) => {
       { new: true },
     );
     if (!order) throw new HttpError(409, "Order status changed. Refresh and try again");
+    if (status === "cancelled" && order.stockReserved) await releaseStock(order.items);
+    await recordAudit(req, { action: "Status changed", entityType: "order", entityId: order._id.toString(), entityLabel: order.orderNumber, details: `${current.status} → ${status}` });
     res.json({ order });
   } catch (error) {
     next(error);

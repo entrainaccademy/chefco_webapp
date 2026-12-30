@@ -3,6 +3,7 @@ import { formatMoney } from "./money";
 import type { Order } from "./types";
 
 function buildOrderMessage(order: Order) {
+  const productsTotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const lines = [
     `New order *#${order.orderNumber}* placed on the Chefco website.`,
     "",
@@ -11,7 +12,7 @@ function buildOrderMessage(order: Order) {
     "Items:",
     ...order.items.map((item) => `- ${item.quantity} x ${item.name} - ${formatMoney(item.price * item.quantity)}`),
     "",
-    `Total: ${formatMoney(order.totalAmount)}`,
+    `Products total: ${formatMoney(productsTotal)}`,
   ];
 
   if (order.customer.address) {

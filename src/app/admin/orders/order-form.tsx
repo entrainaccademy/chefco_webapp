@@ -61,6 +61,11 @@ export function OrderForm({ products }: OrderFormProps) {
           notes: notes || undefined,
         }),
       });
+      setName("");
+      setPhone("");
+      setAddress("");
+      setNotes("");
+      setItems([{ productId: products[0]?._id ?? "", quantity: 1 }]);
       router.push(`/admin/orders/${order._id}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong");
@@ -74,7 +79,7 @@ export function OrderForm({ products }: OrderFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="admin-form space-y-5">
+    <form onSubmit={handleSubmit} autoComplete="off" className="admin-form space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="admin-label">

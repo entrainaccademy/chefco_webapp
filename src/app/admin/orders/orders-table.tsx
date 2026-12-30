@@ -36,12 +36,13 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
         <div className="admin-filter"><label htmlFor="order-period-filter" className="admin-label">Placed</label><select id="order-period-filter" className="admin-field" value={periodFilter} onChange={(e) => { const value = e.target.value; setPeriodFilter(value); setPeriodStart(value === "all" ? null : value === "today" ? new Date().setHours(0, 0, 0, 0) : Date.now() - Number(value) * 86_400_000); }}><option value="all">Any time</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
       </div>
       <p className="admin-list-count">Showing {filteredOrders.length} of {orders.length} orders</p>
-      {filteredOrders.length === 0 ? <p className="admin-empty">No orders match your search or filters.</p> : <div className="admin-table-wrap">
-      <table className="admin-table">
+      {filteredOrders.length === 0 ? <p className="admin-empty">No orders match your search or filters.</p> : <div className="admin-table-wrap admin-orders-scroll">
+      <table className="admin-table admin-orders-table">
         <thead>
           <tr>
             <th className="px-4 py-3">Order</th>
             <th className="px-4 py-3">Customer</th>
+            <th className="px-4 py-3">Products</th>
             <th className="px-4 py-3">Total</th>
             <th className="px-4 py-3">Status</th>
             <th className="px-4 py-3">Placed</th>
@@ -55,6 +56,9 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
               <td className="px-4 py-3 text-gray-700">
                 {order.customer.name}
                 <div className="text-xs text-gray-400">{order.customer.phone}</div>
+              </td>
+              <td className="px-4 py-3 text-gray-700">
+                <div className="admin-order-products">{order.items.map((item, index) => <span key={`${item.product}-${index}`}>{item.name} <small>×{item.quantity}</small></span>)}</div>
               </td>
               <td className="px-4 py-3 text-gray-700">₹{order.totalAmount.toFixed(2)}</td>
               <td className="px-4 py-3">

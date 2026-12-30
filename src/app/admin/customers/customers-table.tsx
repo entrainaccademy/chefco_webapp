@@ -25,7 +25,7 @@ export function CustomersTable({ customers }: { customers: Customer[] }) {
         <div className="admin-filter"><label htmlFor="customer-orders-filter" className="admin-label">Orders</label><select id="customer-orders-filter" className="admin-field" value={orderFilter} onChange={(e) => setOrderFilter(e.target.value)}><option value="all">All customers</option><option value="repeat">Repeat customers</option><option value="single">One order</option></select></div>
       </div>
       <p className="admin-list-count">Showing {filteredCustomers.length} of {customers.length} customers</p>
-      {filteredCustomers.length === 0 ? <p className="admin-empty">No customers match your search or filters.</p> : <div className="admin-table-wrap"><table className="admin-table">
+      {filteredCustomers.length === 0 ? <p className="admin-empty">No customers match your search or filters.</p> : <div className="admin-table-wrap admin-customers-scroll"><table className="admin-table">
         <thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Orders</th><th>Total spent</th><th>Last order</th></tr></thead>
         <tbody>{pagination.visibleItems.map((customer) => <tr key={customer.phone}>
           <td>{customer.name}</td>

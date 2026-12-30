@@ -28,6 +28,9 @@ export function CategoryForm({ category }: CategoryFormProps) {
         await apiFetch(`/categories/${category._id}`, { method: "PUT", body });
       } else {
         await apiFetch("/categories", { method: "POST", body });
+        setName("");
+        setImages([]);
+        setIsActive(true);
       }
       router.push("/admin/categories");
       router.refresh();
@@ -39,7 +42,7 @@ export function CategoryForm({ category }: CategoryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="admin-form space-y-5">
+    <form onSubmit={handleSubmit} autoComplete="off" className="admin-form space-y-5">
       <div>
         <label htmlFor="name" className="admin-label">
           Name

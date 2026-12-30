@@ -53,6 +53,15 @@ export function ProductForm({ categories, product }: ProductFormProps) {
         await apiFetch(`/products/${product._id}`, { method: "PUT", body });
       } else {
         await apiFetch("/products", { method: "POST", body });
+        setName("");
+        setDescription("");
+        setPrice("");
+        setPackSize("1");
+        setPackUnit("pcs");
+        setStock("0");
+        setCategoryId(categories[0]?._id ?? "");
+        setImages([]);
+        setIsActive(true);
       }
       router.push("/admin/products");
       router.refresh();
@@ -64,7 +73,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-6xl space-y-5">
+    <form onSubmit={handleSubmit} autoComplete="off" className="max-w-6xl space-y-5">
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
       <section className="admin-card space-y-5 p-5 sm:p-6">
         <h2 className="text-lg font-bold text-[#183735]">Product information</h2>

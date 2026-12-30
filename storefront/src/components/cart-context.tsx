@@ -21,6 +21,7 @@ interface CartContextValue {
   subtotal: number;
   addItem: (product: Product, quantity?: number) => void;
   updateQuantity: (productId: string, quantity: number) => void;
+  syncStock: (productId: string, stock: number) => void;
   removeItem: (productId: string) => void;
   clear: () => void;
 }
@@ -49,12 +50,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CartContextValue>(() => {
     const addItem: CartContextValue["addItem"] = (product, quantity = 1) => {
+      if (product.stock <= 0) return;
       setLines((prev) => {
         const existing = prev.find((line) => line.productId === product._id);
         if (existing) {
           return prev.map((line) =>
             line.productId === product._id
-              ? { ...line, quantity: Math.min(line.quantity + quantity, product.stock) }
+              ? { ...line, stock: product.stock, quantity: Math.min(line.quantity + quantity, product.stock) }
               : line,
           );
         }
@@ -82,6 +84,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       );
     };
 
+    const syncStock: CartContextValue["syncStock"] = (productId, stock) => {
+      setLines((prev) => prev.map((line) => line.productId === productId ? { ...line, stock } : line));
+    };
+
     const removeItem: CartContextValue["removeItem"] = (productId) => {
       setLines((prev) => prev.filter((line) => line.productId !== productId));
     };
@@ -91,7 +97,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const totalItems = lines.reduce((sum, line) => sum + line.quantity, 0);
     const subtotal = lines.reduce((sum, line) => sum + line.quantity * line.price, 0);
 
-    return { lines, totalItems, subtotal, addItem, updateQuantity, removeItem, clear };
+    return { lines, totalItems, subtotal, addItem, updateQuantity, syncStock, removeItem, clear };
   }, [lines]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

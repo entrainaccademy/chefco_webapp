@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: "/admin/categories", label: "Categories", icon: "layers" },
   { href: "/admin/orders", label: "Orders", icon: "bag" },
   { href: "/admin/customers", label: "Customers", icon: "users" },
+  { href: "/admin/audit-logs", label: "Audit logs", icon: "history" },
   { href: "/admin/settings", label: "Settings", icon: "settings" },
 ] as const;
 
@@ -27,6 +28,7 @@ function NavIcon({ name }: { name: NavIconName }) {
       {name === "bag" && <><path d="M4 8h16l-1 13H5L4 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></>}
       {name === "users" && <><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1h-3"/></>}
       {name === "settings" && <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.8-.3l-.2.1a1.7 1.7 0 0 0-1 1.5V21h-2.8v-.9a1.7 1.7 0 0 0-1-1.5l-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.8l-.1-.2a1.7 1.7 0 0 0-1.5-1H5v-2.8h.9a1.7 1.7 0 0 0 1.5-1l.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.8.3l.2-.1a1.7 1.7 0 0 0 1-1.5V4h2.8v.9a1.7 1.7 0 0 0 1 1.5l.2.1a1.7 1.7 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.8l.1.2a1.7 1.7 0 0 0 1.5 1h.9v2.8h-.9a1.7 1.7 0 0 0-1.5 1l-.1.2Z"/></>}
+      {name === "history" && <><path d="M3 11a9 9 0 1 1 2.2 6"/><path d="M3 4v7h7M12 7v5l3 2"/></>}
     </svg>
   );
 }

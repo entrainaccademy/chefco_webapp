@@ -5,6 +5,7 @@ import { HttpError } from "../middleware/errors.js";
 import { Category } from "../models/Category.js";
 import { Product } from "../models/Product.js";
 import { slugify, uniqueSlug } from "../utils/slugify.js";
+import { recordAudit } from "../utils/audit.js";
 
 export const categoriesRouter = Router();
 
@@ -42,6 +43,7 @@ categoriesRouter.post("/", async (req, res, next) => {
       Category.exists({ slug: candidate }).then(Boolean),
     );
     const category = await Category.create({ ...data, slug });
+    await recordAudit(req, { action: "Created", entityType: "category", entityId: category._id.toString(), entityLabel: category.name });
     res.status(201).json({ category });
   } catch (error) {
     next(error);
@@ -53,6 +55,7 @@ categoriesRouter.put("/:id", async (req, res, next) => {
     const data = categoryInput.partial().parse(req.body);
     const category = await Category.findById(req.params.id);
     if (!category) throw new HttpError(404, "Category not found");
+    const previous = category.toObject();
 
     if (data.name && slugify(data.name) !== category.slug.replace(/-\d+$/, "")) {
       category.slug = await uniqueSlug(data.name, async (candidate) => {
@@ -63,6 +66,8 @@ categoriesRouter.put("/:id", async (req, res, next) => {
 
     Object.assign(category, data);
     await category.save();
+    const changed = Object.keys(data).filter((key) => JSON.stringify(previous[key as keyof typeof previous]) !== JSON.stringify(category.get(key)));
+    if (changed.length) await recordAudit(req, { action: "Updated", entityType: "category", entityId: category._id.toString(), entityLabel: category.name, details: `Changed: ${changed.join(", ")}` });
     res.json({ category });
   } catch (error) {
     next(error);
@@ -78,6 +83,7 @@ categoriesRouter.delete("/:id", async (req, res, next) => {
 
     const category = await Category.findByIdAndDelete(req.params.id);
     if (!category) throw new HttpError(404, "Category not found");
+    await recordAudit(req, { action: "Deleted", entityType: "category", entityId: category._id.toString(), entityLabel: category.name });
     res.status(204).end();
   } catch (error) {
     next(error);

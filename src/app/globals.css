@@ -26,7 +26,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .admin-page-title { color: var(--chef-ink); font-size: clamp(1.8rem, 2.5vw, 2.35rem); font-weight: 750; letter-spacing: -0.045em; line-height: 1.15; }
 .admin-card { border: 1px solid var(--chef-line); border-radius: 1.1rem; background: #fff; box-shadow: 0 10px 30px rgb(15 88 81 / 5%); }
 .admin-card-pad { padding: 1.5rem; }
-.admin-table-wrap { overflow: auto; max-height: min(68vh, 680px); margin-top: 1.25rem; border: 1px solid #cfe3df; border-radius: 1rem; background: #fff; box-shadow: 0 10px 28px rgb(15 88 81 / 6%); }
+.admin-table-wrap { overflow-x: auto; margin-top: 1.25rem; border: 1px solid #cfe3df; border-radius: 1rem; background: #fff; box-shadow: 0 10px 28px rgb(15 88 81 / 6%); }
 .admin-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .875rem; }
 .admin-table thead { position: sticky; top: 0; z-index: 1; background: #0d625b; color: #fff; text-align: left; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .admin-table th, .admin-table td { padding: 1rem 1.1rem; vertical-align: middle; }
@@ -35,6 +35,14 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .admin-table tbody tr:hover { background: #e4f5f1; }
 .admin-table td { color: #46615c; }
 .admin-table td:first-child { color: var(--chef-ink); font-weight: 600; }
+.admin-orders-table { min-width: 880px; }
+.admin-orders-scroll { max-height: min(62vh, 640px); overflow: auto; }
+.admin-customers-scroll { max-height: min(640px, calc(100dvh - 360px)); overflow: auto; }
+.admin-audit-scroll { max-height: min(68vh, 700px); overflow: auto; }
+.admin-audit-table { min-width: 950px; }
+@media (max-width: 640px) { .admin-customers-scroll { max-height: min(55dvh, 420px); } }
+.admin-order-products { display: flex; flex-direction: column; gap: .2rem; min-width: 180px; max-width: 300px; line-height: 1.35; }
+.admin-order-products small { color: var(--chef-muted); font-size: .75rem; white-space: nowrap; }
 .admin-field { width: 100%; border: 1px solid #c7ddd8; border-radius: .75rem; background: #fff; padding: .72rem .9rem; color: var(--chef-ink); font-size: .875rem; outline: none; transition: border-color .15s, box-shadow .15s; }
 .admin-field:focus { border-color: var(--chef-accent); box-shadow: 0 0 0 3px rgb(15 118 110 / 14%); }
 .admin-field.w-20 { width: 5rem; }
@@ -50,7 +58,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .admin-empty { margin-top: 1.25rem; border: 1px dashed #a6d0c8; border-radius: 1rem; background: #fafffd; padding: 2.5rem 1rem; text-align: center; color: var(--chef-muted); font-size: .875rem; }
 .admin-form { max-width: 42rem; border: 1px solid var(--chef-line); border-radius: 1.1rem; background: #fff; padding: 1.5rem; box-shadow: 0 10px 30px rgb(15 88 81 / 5%); }
 @media (min-width: 640px) { .admin-form { padding: 2rem; } }
-.admin-list-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; width: fit-content; max-width: 100%; }
+.admin-list-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; width: 100%; }
 .admin-search { flex: 0 1 280px; min-width: 220px; }
 .admin-filter { flex: 0 0 160px; min-width: 140px; }
 .admin-list-toolbar .admin-label { margin-bottom: .3rem; font-size: .72rem; }
@@ -58,6 +66,8 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .admin-customer-toolbar { width: 100%; flex-wrap: nowrap; }
 @media (max-width: 520px) { .admin-customer-toolbar { flex-wrap: wrap; } }
 .admin-list-count { margin-top: .55rem; color: var(--chef-muted); font-size: .75rem; font-weight: 600; }
+.admin-category-toolbar .admin-list-count { margin: 0 0 .65rem auto; white-space: nowrap; }
+@media (max-width: 640px) { .admin-category-toolbar .admin-list-count { width: 100%; margin: .25rem 0 0; } }
 .admin-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-top: .8rem; color: var(--chef-muted); font-size: .8rem; font-weight: 600; }
 .admin-page-button { border: 1px solid var(--chef-line); border-radius: .6rem; background: #fff; padding: .5rem .8rem; color: var(--chef-accent-dark); font-weight: 700; }
 .admin-page-button:hover:not(:disabled) { background: #eef8f5; }

@@ -7,6 +7,7 @@ import { Order } from "../../models/Order.js";
 import { Product } from "../../models/Product.js";
 import { emitNewOrder } from "../../events/orderEvents.js";
 import { generateOrderNumber } from "../../utils/orderNumber.js";
+import { releaseStock, reserveStock } from "../../utils/stock.js";
 
 export const userOrdersRouter = Router();
 
@@ -137,7 +138,10 @@ userOrdersRouter.post("/", async (req, res, next) => {
     const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const orderNumber = await generateOrderNumber();
 
-    const order = await Order.create({
+    await reserveStock(items, true);
+    let order;
+    try {
+      order = await Order.create({
       orderNumber,
       customerId: customer._id,
       customer: {
@@ -147,8 +151,13 @@ userOrdersRouter.post("/", async (req, res, next) => {
       },
       items,
       totalAmount,
+      stockReserved: true,
       notes: data.notes,
-    });
+      });
+    } catch (error) {
+      await releaseStock(items);
+      throw error;
+    }
 
     emitNewOrder(order);
     res.status(201).json({ order });
@@ -191,6 +200,7 @@ userOrdersRouter.patch("/:id/cancel", async (req, res, next) => {
       { new: true },
     );
     if (!order) throw new HttpError(409, "Order status changed. Refresh and try again");
+    if (order.stockReserved) await releaseStock(order.items);
     res.json({ order });
   } catch (error) {
     next(error);

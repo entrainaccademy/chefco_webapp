@@ -31,6 +31,11 @@ test("unknown routes return a JSON 404", async () => {
   assert.deepEqual(await res.json(), { error: { message: "Cannot GET /api/nope" } });
 });
 
+test("audit logs require an admin session", async () => {
+  const res = await fetch(`${baseUrl}/api/audit-logs`);
+  assert.equal(res.status, 401);
+});
+
 test("malformed JSON returns 400", async () => {
   const res = await fetch(`${baseUrl}/api/health`, {
     method: "POST",

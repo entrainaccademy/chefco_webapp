@@ -6,6 +6,7 @@ import { Category } from "../models/Category.js";
 import { Product } from "../models/Product.js";
 import { slugify, uniqueSlug } from "../utils/slugify.js";
 import { ensureProductSkus, nextProductSku } from "../utils/productSku.js";
+import { recordAudit } from "../utils/audit.js";
 
 export const productsRouter = Router();
 
@@ -63,6 +64,7 @@ productsRouter.post("/", async (req, res, next) => {
     );
     const sku = await nextProductSku();
     const product = await Product.create({ ...data, slug, sku });
+    await recordAudit(req, { action: "Created", entityType: "product", entityId: product._id.toString(), entityLabel: product.name, details: `SKU ${sku}; stock ${product.stock}` });
     res.status(201).json({ product });
   } catch (error) {
     next(error);
@@ -76,6 +78,7 @@ productsRouter.put("/:id", async (req, res, next) => {
 
     const product = await Product.findById(req.params.id);
     if (!product) throw new HttpError(404, "Product not found");
+    const previous = product.toObject();
 
     if (data.name && slugify(data.name) !== product.slug.replace(/-\d+$/, "")) {
       product.slug = await uniqueSlug(data.name, async (candidate) => {
@@ -86,6 +89,8 @@ productsRouter.put("/:id", async (req, res, next) => {
 
     Object.assign(product, data);
     await product.save();
+    const changed = Object.keys(data).filter((key) => JSON.stringify(previous[key as keyof typeof previous]) !== JSON.stringify(product.get(key)));
+    if (changed.length) await recordAudit(req, { action: "Updated", entityType: "product", entityId: product._id.toString(), entityLabel: product.name, details: `Changed: ${changed.join(", ")}` });
     res.json({ product });
   } catch (error) {
     next(error);
@@ -96,6 +101,7 @@ productsRouter.delete("/:id", async (req, res, next) => {
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) throw new HttpError(404, "Product not found");
+    await recordAudit(req, { action: "Deleted", entityType: "product", entityId: product._id.toString(), entityLabel: product.name });
     res.status(204).end();
   } catch (error) {
     next(error);

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { requireAuth } from "../middleware/auth.js";
 import { Settings } from "../models/Settings.js";
+import { recordAudit } from "../utils/audit.js";
 
 export const settingsRouter = Router();
 
@@ -40,8 +41,11 @@ settingsRouter.put("/", async (req, res, next) => {
   try {
     const data = settingsInput.parse(req.body);
     const settings = await getOrCreateSettings();
+    const previous = settings.toObject();
     Object.assign(settings, data);
     await settings.save();
+    const changed = Object.keys(data).filter((key) => JSON.stringify(previous[key as keyof typeof previous]) !== JSON.stringify(settings.get(key)));
+    if (changed.length) await recordAudit(req, { action: "Updated", entityType: "settings", entityId: settings._id.toString(), entityLabel: "Store settings", details: `Changed: ${changed.join(", ")}` });
     res.json({ settings });
   } catch (error) {
     next(error);

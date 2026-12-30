@@ -32,6 +32,7 @@ export interface OrderDocument {
   };
   items: OrderItem[];
   totalAmount: number;
+  stockReserved: boolean;
   status: OrderStatus;
   notes?: string;
   createdAt: Date;
@@ -60,6 +61,7 @@ const orderSchema = new Schema<OrderDocument>(
     },
     items: { type: [orderItemSchema], required: true },
     totalAmount: { type: Number, required: true, min: 0 },
+    stockReserved: { type: Boolean, default: false },
     status: { type: String, enum: ORDER_STATUSES, default: "pending" },
     notes: { type: String, trim: true },
   },
