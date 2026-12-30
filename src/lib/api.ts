@@ -1,4 +1,12 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+const BACKEND_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+
+/**
+ * Same-origin path used by calls made from the browser. next.config.ts
+ * rewrites it to BACKEND_API_URL, so the backend's Set-Cookie response is
+ * attributed to this app's own domain instead of a third-party one — without
+ * that, the auth cookie is invisible to this app's own server components.
+ */
+export const API_URL = "/api";
 
 export class ApiError extends Error {
   constructor(
@@ -60,12 +68,17 @@ export async function apiUpload(file: File): Promise<{ url: string }> {
 export function resolveAssetUrl(pathOrUrl: string) {
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
   if (pathOrUrl.startsWith("/images/")) return pathOrUrl;
-  return `${API_URL.replace(/\/api$/, "")}${pathOrUrl}`;
+  return `${BACKEND_API_URL.replace(/\/api$/, "")}${pathOrUrl}`;
 }
 
-/** For use in server components: forwards the incoming request's cookie header. */
+/**
+ * For use in server components: forwards the incoming request's cookie
+ * header. Talks directly to the real backend (not the "/api" rewrite path,
+ * which only browsers go through) — a plain server-to-server HTTPS call has
+ * no notion of cookie domains or CORS, so there's nothing to proxy here.
+ */
 export async function apiFetchServer<T>(path: string, cookieHeader: string): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${BACKEND_API_URL}${path}`, {
     headers: { cookie: cookieHeader },
     cache: "no-store",
   });
