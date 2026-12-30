@@ -55,14 +55,14 @@ function SignupForm() {
   }
 
   return (
-    <div className="login-scene">
+    <div className="login-scene signup-scene">
       <div className="login-scene-curve" aria-hidden="true" />
       <div className="login-decoration login-decoration-left" aria-hidden="true"><Image src="/images/hero-spread.png" alt="" fill sizes="360px" className="object-contain" /></div>
       <div className="login-decoration login-decoration-right" aria-hidden="true"><Image src="/images/hero-chillies.png" alt="" fill sizes="360px" className="object-contain" /></div>
       <div className="login-card">
         <span className="login-card-kicker">CHEFCO</span>
-        <h1>Join us.</h1>
-        <p>Create an account to place orders and track them</p>
+        <h1>Create an account.</h1>
+        <p>Shop ingredients and packaging with Chefco.</p>
         <form onSubmit={onSubmit} className="login-form">
           <div>
             <label htmlFor="name">Full name</label>
