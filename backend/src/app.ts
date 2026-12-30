@@ -8,6 +8,8 @@ import { env } from "./config/env.js";
 import { swaggerSpec } from "./config/swagger.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 import { apiRouter } from "./routes/index.js";
+import { ImageAsset } from "./models/ImageAsset.js";
+import { isValidObjectId } from "mongoose";
 
 export function createApp() {
   const app = express();
@@ -25,6 +27,19 @@ export function createApp() {
     },
     express.static(UPLOAD_DIR),
   );
+
+  app.get("/uploads/:id", async (req, res, next) => {
+    try {
+      if (!isValidObjectId(req.params.id)) { res.status(404).end(); return; }
+      const asset = await ImageAsset.findById(req.params.id);
+      if (!asset) { res.status(404).end(); return; }
+      res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.type(asset.contentType).send(asset.data);
+    } catch (error) {
+      next(error);
+    }
+  });
 
   app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   app.use("/api", apiRouter);

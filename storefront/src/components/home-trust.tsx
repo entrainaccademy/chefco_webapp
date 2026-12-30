@@ -7,9 +7,9 @@ const sampleTestimonials = [
 ];
 
 const shoppingSteps = [
-  { number: "01", title: "Choose your ingredients", detail: "Packs and prices, all in one place.", href: "/products", action: "Browse products" },
-  { number: "02", title: "Keep track", detail: "See your orders in your account.", href: "/account/orders", action: "View orders" },
-  { number: "03", title: "Talk to us", detail: "Questions about an item or order?", href: "/contact", action: "Get in touch" },
+  { title: "Choose your ingredients", detail: "Packs and prices, all in one place.", href: "/products", action: "Browse products" },
+  { title: "Keep track", detail: "See your orders in your account.", href: "/account/orders", action: "View orders" },
+  { title: "Talk to us", detail: "Questions about an item or order?", href: "/contact", action: "Get in touch" },
 ];
 
 export function HomeTrust() {
@@ -20,8 +20,7 @@ export function HomeTrust() {
           <div className="home-benefits-heading"><h2>From shelf to kitchen.</h2></div>
           <div className="home-benefits-grid">
             {shoppingSteps.map((step) => (
-              <Link href={step.href} key={step.number} className="home-benefit">
-                <span className="home-benefit-number">{step.number}</span>
+              <Link href={step.href} key={step.title} className="home-benefit">
                 <span className="home-benefit-body"><strong>{step.title}</strong><span>{step.detail}</span></span>
                 <span className="home-benefit-action">{step.action}</span>
               </Link>

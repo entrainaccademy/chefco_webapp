@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/product-card";
 import { HeroArtCarousel } from "@/components/hero-art-carousel";
 import { PosterCarousel } from "@/components/poster-carousel";
 import { HomeTrust } from "@/components/home-trust";
+import { CategoryImage } from "@/components/category-image";
 import { EmptyState } from "@/components/state";
 import type { Category, Product } from "@/lib/types";
 import { contact } from "@/lib/contact";
@@ -18,8 +19,8 @@ const categoryArtwork = [
 ];
 
 function categoryImage(category: Category) {
-  if (category.image) return { src: resolveAssetUrl(category.image), uploaded: true };
-  return { src: categoryArtwork.find((art) => art.pattern.test(category.name))?.image ?? "/images/hero-spices.png", uploaded: false };
+  const fallback = categoryArtwork.find((art) => art.pattern.test(category.name))?.image ?? "/images/hero-spices.png";
+  return { src: category.image ? resolveAssetUrl(category.image) : fallback, fallback, uploaded: Boolean(category.image) };
 }
 
 async function getProducts(): Promise<Product[]> {
@@ -58,7 +59,7 @@ export default async function HomePage() {
             const artwork = categoryImage(category);
             return (
               <Link key={category._id} href={`/products?category=${encodeURIComponent(category.slug)}`} className="featured-category-card">
-                <span className="featured-category-image"><Image src={artwork.src} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 18vw" className={artwork.uploaded ? "object-cover" : "object-contain featured-category-art"} /></span>
+                <span className="featured-category-image"><CategoryImage key={artwork.src} src={artwork.src} fallback={artwork.fallback} uploaded={artwork.uploaded} /></span>
                 <span className="featured-category-name">{category.name}</span>
               </Link>
             );
@@ -80,7 +81,7 @@ export default async function HomePage() {
       <section className="home-contact">
         <div className="page-container home-contact-inner">
           <div><h2>We&apos;re in <em>Manjeri.</em></h2><p>{contact.address}</p></div>
-          <div className="home-contact-actions"><a href={contact.phoneHref}>{contact.phoneDisplay}</a><Link href="/contact">Contact &amp; directions <span aria-hidden="true">↗</span></Link></div>
+          <div className="home-contact-actions"><a href={contact.phoneHref}>{contact.phoneDisplay}</a><Link href="/contact">Contact &amp; directions</Link></div>
         </div>
       </section>
     </div>
