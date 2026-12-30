@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
+  { src: "/images/chefo-logo-hero.jpeg", alt: "Chefco" },
   { src: "/images/hero-syrups.png", alt: "Flavoured syrups for mojito drinks" },
   { src: "/images/hero-spread.png", alt: "Jar of chocolate spread with hazelnuts" },
   { src: "/images/hero-pastry.png", alt: "Baklava pastry sheets and kunafa dough" },
