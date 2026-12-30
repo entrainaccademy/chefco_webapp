@@ -46,7 +46,7 @@ export function Header() {
             <Image src="/chefco-logo.jpeg" alt="Chefco Culinary Solutions" width={166} height={59} priority className="h-auto w-[125px] sm:w-[166px] mix-blend-multiply" />
           </Link>
 
-          <nav className="ml-8 hidden items-center gap-7 text-sm font-medium text-[var(--text-main)] md:flex">
+          <nav className="site-nav ml-8 hidden items-center gap-7 text-sm font-medium text-[var(--text-main)] md:flex">
             <Link href="/" className="hover:text-[var(--primary)]">Home</Link>
             <Link href="/products" className="hover:text-[var(--primary)]">Products</Link>
 
@@ -93,7 +93,7 @@ export function Header() {
             <Link href="/contact" className="hover:text-[var(--primary)]">Contact Us</Link>
           </nav>
 
-          <form onSubmit={onSearch} className="ml-auto hidden flex-1 max-w-sm sm:flex">
+          <form onSubmit={onSearch} className="site-search ml-auto hidden flex-1 max-w-sm sm:flex">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
