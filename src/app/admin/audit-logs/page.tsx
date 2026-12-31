@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { apiFetchServer } from "@/lib/api";
 import type { AuditLog } from "@/lib/types";
+import { FilterToggle } from "../filter-toggle";
 
 export const instant = false;
 
@@ -31,9 +32,14 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
     <div>
       <div className="admin-page-header"><div><h1 className="admin-page-title">Audit logs</h1><p className="mt-1 text-sm text-[#657d79]">Changes made in the admin panel</p></div></div>
       <form method="get" className="admin-list-toolbar">
-        <div className="admin-search"><label htmlFor="audit-search" className="admin-label">Search logs</label><input id="audit-search" name="search" type="search" defaultValue={search} placeholder="Admin, action, or item" className="admin-field" /></div>
-        <div className="admin-filter"><label htmlFor="audit-type" className="admin-label">Area</label><select id="audit-type" name="entityType" defaultValue={entityType} className="admin-field"><option value="all">All areas</option>{TYPES.map((type) => <option key={type} value={type}>{type.charAt(0).toUpperCase() + type.slice(1)}</option>)}</select></div>
-        <button type="submit" className="admin-btn-secondary">Filter</button>
+        <FilterToggle id="audit-filter-toggle" />
+        <div className="admin-toolbar-top">
+          <div className="admin-search"><label htmlFor="audit-search" className="admin-label">Search logs</label><input id="audit-search" name="search" type="search" defaultValue={search} placeholder="Admin, action, or item" className="admin-field" /></div>
+        </div>
+        <div className="admin-filter-extra">
+          <div className="admin-filter"><label htmlFor="audit-type" className="admin-label">Area</label><select id="audit-type" name="entityType" defaultValue={entityType} className="admin-field"><option value="all">All areas</option>{TYPES.map((type) => <option key={type} value={type}>{type.charAt(0).toUpperCase() + type.slice(1)}</option>)}</select></div>
+          <button type="submit" className="admin-btn-secondary">Filter</button>
+        </div>
       </form>
       <p className="admin-list-count">{total} {total === 1 ? "entry" : "entries"}</p>
       {logs.length === 0 ? <p className="admin-empty">No audit entries found.</p> : (

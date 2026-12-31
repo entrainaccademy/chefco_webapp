@@ -5,6 +5,7 @@ import Link from "next/link";
 import { formatOrderStatus, ORDER_STATUS_STYLES } from "@/lib/order-status";
 import type { Order } from "@/lib/types";
 import { TablePagination, useTablePagination } from "../table-pagination";
+import { FilterToggle } from "../filter-toggle";
 
 const ORDER_FILTER_STATUSES = ["pending", "accepted", "confirmed", "dispatched", "cancelled"] as const;
 
@@ -31,9 +32,14 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
   return (
     <div>
       <div className="admin-list-toolbar">
-        <div className="admin-search"><label htmlFor="order-search" className="admin-label">Search orders</label><input id="order-search" className="admin-field" type="search" placeholder="Order #, customer, phone, or item" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-        <div className="admin-filter"><label htmlFor="order-status-filter" className="admin-label">Status</label><select id="order-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option>{ORDER_FILTER_STATUSES.map((status) => <option key={status} value={status}>{formatOrderStatus(status)}</option>)}</select></div>
-        <div className="admin-filter"><label htmlFor="order-period-filter" className="admin-label">Placed</label><select id="order-period-filter" className="admin-field" value={periodFilter} onChange={(e) => { const value = e.target.value; setPeriodFilter(value); setPeriodStart(value === "all" ? null : value === "today" ? new Date().setHours(0, 0, 0, 0) : Date.now() - Number(value) * 86_400_000); }}><option value="all">Any time</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+        <FilterToggle id="order-filter-toggle" />
+        <div className="admin-toolbar-top">
+          <div className="admin-search"><label htmlFor="order-search" className="admin-label">Search orders</label><input id="order-search" className="admin-field" type="search" placeholder="Order #, customer, phone, or item" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+        </div>
+        <div className="admin-filter-extra">
+          <div className="admin-filter"><label htmlFor="order-status-filter" className="admin-label">Status</label><select id="order-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option>{ORDER_FILTER_STATUSES.map((status) => <option key={status} value={status}>{formatOrderStatus(status)}</option>)}</select></div>
+          <div className="admin-filter"><label htmlFor="order-period-filter" className="admin-label">Placed</label><select id="order-period-filter" className="admin-field" value={periodFilter} onChange={(e) => { const value = e.target.value; setPeriodFilter(value); setPeriodStart(value === "all" ? null : value === "today" ? new Date().setHours(0, 0, 0, 0) : Date.now() - Number(value) * 86_400_000); }}><option value="all">Any time</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+        </div>
       </div>
       <p className="admin-list-count">Showing {filteredOrders.length} of {orders.length} orders</p>
       {filteredOrders.length === 0 ? <p className="admin-empty">No orders match your search or filters.</p> : <div className="admin-table-wrap admin-orders-scroll">

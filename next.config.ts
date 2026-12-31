@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "http", hostname: "localhost", port: "4000" },
       { protocol: "https", hostname: "**.onrender.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
   turbopack: {

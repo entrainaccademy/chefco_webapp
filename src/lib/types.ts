@@ -63,6 +63,15 @@ export interface Customer {
   lastOrderAt: string;
 }
 
+export interface CustomerAccount {
+  _id: string;
+  name: string;
+  email: string;
+  phone: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
 export interface AuditLog {
   _id: string;
   actorName: string;

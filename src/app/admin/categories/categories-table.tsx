@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { apiFetch, ApiError, resolveAssetUrl } from "@/lib/api";
 import type { Category } from "@/lib/types";
 import { TablePagination, useTablePagination } from "../table-pagination";
+import { FilterToggle } from "../filter-toggle";
 
 export function CategoriesTable({ categories }: { categories: Category[] }) {
   const router = useRouter();
@@ -42,8 +43,13 @@ export function CategoriesTable({ categories }: { categories: Category[] }) {
   return (
     <div>
       <div className="admin-list-toolbar admin-category-toolbar">
-        <div className="admin-search"><label htmlFor="category-search" className="admin-label">Search categories</label><input id="category-search" className="admin-field" type="search" placeholder="Name or slug" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-        <div className="admin-filter"><label htmlFor="category-status-filter" className="admin-label">Status</label><select id="category-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+        <FilterToggle id="category-filter-toggle" />
+        <div className="admin-toolbar-top">
+          <div className="admin-search"><label htmlFor="category-search" className="admin-label">Search categories</label><input id="category-search" className="admin-field" type="search" placeholder="Name or slug" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+        </div>
+        <div className="admin-filter-extra">
+          <div className="admin-filter"><label htmlFor="category-status-filter" className="admin-label">Status</label><select id="category-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+        </div>
         <p className="admin-list-count">Showing {filteredCategories.length} of {categories.length} categories</p>
       </div>
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}

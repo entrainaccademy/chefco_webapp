@@ -11,6 +11,9 @@ const schema = z.object({
     .transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)),
   JWT_SECRET: z.string().min(16, "Must be at least 16 characters"),
   JWT_EXPIRES_IN: z.string().default("7d"),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
 });
 
 const result = schema.safeParse(process.env);

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { apiFetch, ApiError, resolveAssetUrl } from "@/lib/api";
 import type { Product } from "@/lib/types";
 import { TablePagination, useTablePagination } from "../table-pagination";
+import { FilterToggle } from "../filter-toggle";
 
 export function ProductsTable({ products }: { products: Product[] }) {
   const router = useRouter();
@@ -57,10 +58,15 @@ export function ProductsTable({ products }: { products: Product[] }) {
   return (
     <div>
       <div className="admin-list-toolbar">
-        <div className="admin-search"><label htmlFor="product-search" className="admin-label">Search products</label><input id="product-search" className="admin-field" type="search" placeholder="Name, SKU, or category" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-        <div className="admin-filter"><label htmlFor="product-category-filter" className="admin-label">Category</label><select id="product-category-filter" className="admin-field" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}><option value="all">All categories</option>{categories.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></div>
-        <div className="admin-filter"><label htmlFor="product-status-filter" className="admin-label">Status</label><select id="product-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
-        <div className="admin-filter"><label htmlFor="product-stock-filter" className="admin-label">Stock</label><select id="product-stock-filter" className="admin-field" value={stockFilter} onChange={(e) => setStockFilter(e.target.value)}><option value="all">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select></div>
+        <FilterToggle id="product-filter-toggle" />
+        <div className="admin-toolbar-top">
+          <div className="admin-search"><label htmlFor="product-search" className="admin-label">Search products</label><input id="product-search" className="admin-field" type="search" placeholder="Name, SKU, or category" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+        </div>
+        <div className="admin-filter-extra">
+          <div className="admin-filter"><label htmlFor="product-category-filter" className="admin-label">Category</label><select id="product-category-filter" className="admin-field" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}><option value="all">All categories</option>{categories.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></div>
+          <div className="admin-filter"><label htmlFor="product-status-filter" className="admin-label">Status</label><select id="product-status-filter" className="admin-field" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+          <div className="admin-filter"><label htmlFor="product-stock-filter" className="admin-label">Stock</label><select id="product-stock-filter" className="admin-field" value={stockFilter} onChange={(e) => setStockFilter(e.target.value)}><option value="all">All stock</option><option value="in">In stock</option><option value="out">Out of stock</option></select></div>
+        </div>
       </div>
       <p className="admin-list-count">Showing {filteredProducts.length} of {products.length} products</p>
       {error && <p className="mb-3 text-sm text-red-600">{error}</p>}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -41,6 +42,19 @@ interface AdminShellProps {
 export function AdminShell({ admin, children }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   async function handleLogout() {
     await apiFetch("/auth/logout", { method: "POST" });
@@ -48,15 +62,17 @@ export function AdminShell({ admin, children }: AdminShellProps) {
     router.refresh();
   }
 
-  const links = NAV_ITEMS.map((item) => {
-    const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
-    return (
-      <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition ${active ? "bg-[#dff3ee] text-[#0d625b] shadow-sm" : "text-[#58736e] hover:bg-[#f0faf7] hover:text-[#0d625b]"}`}>
-        <NavIcon name={item.icon} />
-        <span>{item.label}</span>
-      </Link>
-    );
-  });
+  function navLinks(onNavigate?: () => void) {
+    return NAV_ITEMS.map((item) => {
+      const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
+      return (
+        <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition ${active ? "bg-[#dff3ee] text-[#0d625b] shadow-sm" : "text-[#58736e] hover:bg-[#f0faf7] hover:text-[#0d625b]"}`}>
+          <NavIcon name={item.icon} />
+          <span>{item.label}</span>
+        </Link>
+      );
+    });
+  }
 
   return (
     <div className="admin-app min-h-screen font-sans lg:flex">
@@ -65,7 +81,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
         <Link href="/admin" className="mb-10 block rounded-xl bg-white p-3">
           <Image src="/chefo.jpeg" alt="Chefco Culinary Solutions" width={190} height={66} className="h-auto w-full" priority />
         </Link>
-        <nav aria-label="Main navigation" className="flex flex-1 flex-col gap-1">{links}</nav>
+        <nav aria-label="Main navigation" className="flex flex-1 flex-col gap-1">{navLinks()}</nav>
         <div className="rounded-2xl border border-[#d8e8e5] bg-[#f4faf8] p-3">
           <div className="flex items-center gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#dff3ee] font-bold text-[#0d625b]">{admin.name.charAt(0).toUpperCase()}</span>
@@ -74,12 +90,37 @@ export function AdminShell({ admin, children }: AdminShellProps) {
           <button onClick={handleLogout} className="mt-3 w-full rounded-lg border border-[#d8e8e5] bg-white px-3 py-2 text-left text-xs font-semibold text-[#31514c] hover:bg-[#e9f7f3]">Sign out</button>
         </div>
       </aside>
+
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#d8e8e5] bg-white px-4 py-3 text-[#183735] lg:hidden">
+        <button onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen} className="flex size-10 shrink-0 items-center justify-center rounded-lg text-[#0d625b] active:bg-[#f0faf7]">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <span className="text-base font-extrabold tracking-tight">CHEFCO <span className="text-xs font-medium text-[#0f766e]">ADMIN</span></span>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#dff3ee] text-sm font-bold text-[#0d625b]">{admin.name.charAt(0).toUpperCase()}</span>
+      </header>
+
+      <div className={`admin-mobile-overlay lg:hidden${menuOpen ? " is-open" : ""}`} onClick={() => setMenuOpen(false)} aria-hidden={!menuOpen} />
+      <aside className={`admin-mobile-drawer flex flex-col bg-white px-4 py-6 text-[#183735] lg:hidden${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
+        <div className="mb-6 flex items-center justify-between">
+          <Link href="/admin" className="block rounded-xl bg-white p-2" onClick={() => setMenuOpen(false)}>
+            <Image src="/chefo.jpeg" alt="Chefco Culinary Solutions" width={150} height={52} className="h-auto w-full" />
+          </Link>
+          <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#58736e] active:bg-[#f0faf7]">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <nav aria-label="Main navigation" className="admin-mobile-scroll flex flex-1 flex-col gap-1 overflow-y-auto">{navLinks(() => setMenuOpen(false))}</nav>
+        <div className="mt-4 rounded-2xl border border-[#d8e8e5] bg-[#f4faf8] p-3">
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#dff3ee] font-bold text-[#0d625b]">{admin.name.charAt(0).toUpperCase()}</span>
+            <div className="min-w-0"><p className="truncate text-sm font-semibold">{admin.name}</p><p className="truncate text-xs text-[#6c8580]">{admin.email}</p></div>
+          </div>
+          <button onClick={handleLogout} className="mt-3 w-full rounded-lg border border-[#d8e8e5] bg-white px-3 py-2 text-left text-xs font-semibold text-[#31514c] hover:bg-[#e9f7f3]">Sign out</button>
+        </div>
+      </aside>
+
       <div className="min-w-0 flex-1">
-        <header className="border-b border-[#d8e8e5] bg-white px-5 pb-3 pt-4 text-[#183735] lg:hidden">
-          <div className="flex items-center justify-between"><span className="text-lg font-extrabold tracking-tight">CHEFCO <span className="text-xs font-medium text-[#0f766e]">ADMIN</span></span><button onClick={handleLogout} className="text-xs font-semibold text-[#31514c]">Sign out</button></div>
-          <nav aria-label="Main navigation" className="mt-4 flex gap-1 overflow-x-auto pb-1">{links}</nav>
-        </header>
-        <main className="w-full px-5 py-7 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="admin-mobile-scroll w-full px-5 py-7 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );
